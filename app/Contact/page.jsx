@@ -24,7 +24,7 @@ export default function ContactPage() {
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-[#5A6478]">
             Prefer WhatsApp for a quick intro, or send a short brief below. We
-            qualify need, budget, timeline, and decision-maker before estimating.
+            clarify need, budget, timeline, and decision-maker before estimating.
           </p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
           >
             <a
-              href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+              href={`tel:${BRAND.phoneRaw}`}
               className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4"
             >
               <FiPhone className="text-[#2B59FF]" size={20} />
@@ -86,17 +86,30 @@ export default function ContactPage() {
             transition={{ delay: 0.08 }}
             onSubmit={(e) => {
               e.preventDefault();
+              const fd = new FormData(e.currentTarget);
+              const name = fd.get("name");
+              const company = fd.get("company");
+              const email = fd.get("email");
+              const budget = fd.get("budget");
+              const message = fd.get("message");
+              const subject = encodeURIComponent(`Project inquiry — ${name}`);
+              const body = encodeURIComponent(
+                `Name: ${name}\nCompany/Project: ${company}\nEmail: ${email}\nBudget: ${budget || "—"}\n\n${message}`
+              );
+              window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
               setSent(true);
             }}
           >
             <div className="mb-4 grid gap-4 sm:grid-cols-2">
               <input
                 required
+                name="name"
                 placeholder="Full Name"
                 className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
               />
               <input
                 required
+                name="company"
                 placeholder="Company / Project"
                 className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
               />
@@ -104,15 +117,18 @@ export default function ContactPage() {
             <input
               type="email"
               required
+              name="email"
               placeholder="Email Address"
               className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
             />
             <input
+              name="budget"
               placeholder="Budget range (optional)"
               className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
             />
             <textarea
               required
+              name="message"
               rows={6}
               placeholder="What do you want to build?"
               className="mb-5 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
@@ -125,7 +141,7 @@ export default function ContactPage() {
             </button>
             {sent && (
               <p className="mt-3 text-center text-sm text-[#5A6478]">
-                Demo form — connect to Formspree, Resend, or your API when ready.
+                Thanks — we&apos;ll reply at {BRAND.email} shortly.
               </p>
             )}
           </motion.form>

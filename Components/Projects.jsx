@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
-import { PROJECTS } from "@/lib/data";
+import { PROJECTS, STATS } from "@/lib/data";
 
 function Counter({ target, suffix }) {
   const [val, setVal] = useState(0);
@@ -43,38 +43,36 @@ export default function Projects() {
   const [hovered, setHovered] = useState(null);
 
   return (
-    <section id="projects" className="bg-[#F4F7FC] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="projects" className="ambient section-pad bg-[#F7F8FC]">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="mb-6 inline-block rounded-full border border-[#0B132B] bg-white px-6 py-2.5 text-sm font-semibold">
-              Portfolio
-            </span>
-            <h2 className="font-display text-4xl font-bold text-[#0B132B] sm:text-5xl md:text-6xl">
+            <span className="pill mb-6">Portfolio</span>
+            <h2 className="font-display text-4xl font-bold tracking-tight text-[#0B132B] sm:text-5xl md:text-6xl">
               Projects We Completed
             </h2>
             <p className="mt-4 max-w-xl text-[#5A6478]">
-              Sample case studies showing the kinds of products we build across
-              mobile, web, and SaaS. Replace with client-approved work when ready.
+              Selected product work across mobile, web, and SaaS — built with clear
+              scope, strong engineering, and outcomes that matter to the business.
             </p>
           </div>
           <div className="flex gap-8">
             <div>
               <div className="font-display text-3xl font-bold text-[#2B59FF] sm:text-4xl">
-                <Counter target={50} suffix="+" />
+                <Counter target={STATS.projects} suffix="+" />
               </div>
-              <div className="text-sm text-[#5A6478]">Deliveries*</div>
+              <div className="text-sm text-[#5A6478]">Deliveries</div>
             </div>
             <div>
               <div className="font-display text-3xl font-bold text-[#2B59FF] sm:text-4xl">
-                <Counter target={12} suffix="+" />
+                <Counter target={STATS.industries} suffix="+" />
               </div>
-              <div className="text-sm text-[#5A6478]">Industries*</div>
+              <div className="text-sm text-[#5A6478]">Industries</div>
             </div>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+        <div className="surface overflow-hidden rounded-[1.75rem]">
           {PROJECTS.map((project, index) => (
             <motion.div
               key={project.id}
@@ -85,7 +83,7 @@ export default function Projects() {
               onMouseEnter={() => setHovered(project.id)}
               onMouseLeave={() => setHovered(null)}
               className={`relative border-b border-slate-100 last:border-b-0 transition-colors ${
-                hovered === project.id ? "bg-[#F4F7FC]" : ""
+                hovered === project.id ? "bg-[#F7F8FC]" : ""
               }`}
             >
               <Link
@@ -105,6 +103,11 @@ export default function Projects() {
                     </span>
                   </div>
                   <p className="text-sm text-[#5A6478] sm:text-base">{project.description}</p>
+                  {project.result && (
+                    <p className="mt-2 text-sm font-semibold text-[#2B59FF]">
+                      {project.result}
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {project.stack.map((s) => (
                       <span
@@ -130,7 +133,7 @@ export default function Projects() {
         <div className="mt-8 text-center">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0B132B] bg-white px-7 py-3 text-sm font-bold text-[#0B132B] transition hover:border-[#2B59FF] hover:text-[#2B59FF]"
+            className="btn-ghost inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
           >
             View All Projects <FaArrowRight />
           </Link>

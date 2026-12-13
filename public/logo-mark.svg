@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <linearGradient id="eye" x1="12" y1="36" x2="108" y2="36" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00C6FF"/>
-      <stop offset="0.5" stop-color="#2B59FF"/>
+    <linearGradient id="p1" x1="20" y1="10" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C026FF"/>
+      <stop offset="1" stop-color="#7B5CFF"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="100" y1="10" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4C8"/>
+      <stop offset="1" stop-color="#2EC4FF"/>
+    </linearGradient>
+    <linearGradient id="p3" x1="100" y1="110" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3BA3FF"/>
+      <stop offset="1" stop-color="#2B59FF"/>
+    </linearGradient>
+    <linearGradient id="p4" x1="20" y1="110" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B6CFF"/>
       <stop offset="1" stop-color="#7B5CFF"/>
     </linearGradient>
   </defs>
-  <path d="M14 36C28 16 42 8 60 8C78 8 92 16 106 36C92 56 78 64 60 64C42 64 28 56 14 36Z" stroke="url(#eye)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="60" y="48" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-size="42" font-weight="800" fill="url(#eye)">4</text>
+  <path d="M60 12C48 24 46 40 54 52C40 46 24 48 12 60C24 72 40 74 54 68C46 80 48 96 60 108C72 96 74 80 68 68C80 74 96 72 108 60C96 48 80 46 68 52C74 40 72 24 60 12Z" fill="url(#p1)"/>
+  <path d="M60 12C72 24 74 40 68 52C80 46 96 48 108 60C96 48 80 46 68 52C74 40 72 24 60 12Z" fill="url(#p2)"/>
+  <path d="M108 60C96 72 80 74 68 68C74 80 72 96 60 108C72 96 74 80 68 68C80 74 96 72 108 60Z" fill="url(#p3)"/>
+  <path d="M60 108C48 96 46 80 54 68C40 74 24 72 12 60C24 72 40 74 54 68C46 80 48 96 60 108Z" fill="url(#p4)"/>
+  <path d="M60 42L65 54L77 59L65 64L60 76L55 64L43 59L55 54L60 42Z" fill="#0B132B"/>
 </svg>

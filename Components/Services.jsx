@@ -1,34 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { HOME_SERVICES } from "@/lib/data";
+import { fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function Services() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="services" className="bg-white px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-12">
-          <span className="mb-6 inline-block rounded-full border border-[#0B132B] px-6 py-2.5 text-sm font-semibold">
-            Our Services
-          </span>
-          <h2 className="font-display text-4xl font-bold leading-tight text-[#0B132B] sm:text-5xl md:text-6xl">
+    <section id="services" className="ambient section-pad bg-white">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <motion.div
+          className="mb-12"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+        >
+          <span className="pill mb-6">Our Services</span>
+          <h2 className="font-display text-4xl font-bold leading-tight tracking-tight text-[#0B132B] sm:text-5xl md:text-6xl">
             Services We Can
             <br />
             Help You With
           </h2>
-        </div>
+        </motion.div>
 
         <div className="flex flex-col gap-4 md:h-[320px] md:flex-row md:items-stretch">
           {HOME_SERVICES.map((service, index) => {
             const isActive = active === index;
             return (
-              <button
+              <motion.button
                 key={service.id}
                 type="button"
+                layout
                 onClick={() => setActive(index)}
-                className={`relative overflow-hidden text-left text-white transition-all duration-500 ease-in-out ${
+                transition={{ layout: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+                className={`relative overflow-hidden text-left text-white ${
                   isActive
                     ? "flex-1 rounded-3xl md:flex-[2.5]"
                     : "flex-none rounded-[40px] hover:opacity-90 md:flex-[0.4]"
@@ -81,7 +89,7 @@ export default function Services() {
                     </p>
                   </div>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>

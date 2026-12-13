@@ -4,22 +4,31 @@ import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import { TEAM } from "@/lib/data";
+import { fadeUp, viewportOnce } from "@/lib/motion";
 
 function MemberCard({ member }) {
   return (
-    <div className="mx-3 w-[240px] flex-shrink-0 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md sm:w-[260px]">
-      <div
-        className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl font-display text-2xl font-bold text-white"
+    <motion.div
+      whileHover={{ y: -8, scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+      className="surface mx-3 w-[240px] flex-shrink-0 rounded-3xl p-6 sm:w-[260px]"
+    >
+      <motion.div
+        whileHover={{ rotate: 4 }}
+        className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl font-display text-2xl font-bold text-white shadow-md"
         style={{
-          background: "linear-gradient(135deg, #00C6FF 0%, #2B59FF 55%, #7B5CFF 100%)",
+          background:
+            "linear-gradient(135deg, #00C6FF 0%, #2B59FF 55%, #7B5CFF 100%)",
         }}
       >
         {member.initials}
-      </div>
-      <h3 className="font-display text-lg font-bold text-[#0B132B]">{member.name}</h3>
+      </motion.div>
+      <h3 className="font-display text-lg font-bold text-[#0B132B]">
+        {member.name}
+      </h3>
       <p className="mt-1 text-sm font-semibold text-[#2B59FF]">{member.role}</p>
-      <p className="mt-2 text-sm text-[#5A6478]">{member.focus}</p>
-    </div>
+      <p className="mt-2 text-sm leading-relaxed text-[#5A6478]">{member.focus}</p>
+    </motion.div>
   );
 }
 
@@ -29,7 +38,7 @@ export default function TeamMembers() {
     [
       AutoScroll({
         playOnInit: true,
-        speed: 0.7,
+        speed: 0.65,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
         stopOnFocusIn: false,
@@ -37,31 +46,30 @@ export default function TeamMembers() {
     ]
   );
 
-  const loop = [...TEAM, ...TEAM, ...TEAM];
+  const loop = [...TEAM, ...TEAM];
 
   return (
-    <section className="bg-[#F4F7FC] py-16 sm:py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="ambient bg-[#F7F8FC] py-16 sm:py-20 md:py-28">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="mb-10 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
         >
-          <span className="mb-6 inline-block rounded-full border border-[#0B132B] bg-white px-6 py-2.5 text-sm font-semibold">
-            Team
-          </span>
+          <span className="pill mb-6">Team</span>
           <h2 className="font-display text-4xl font-bold text-[#0B132B] sm:text-5xl md:text-6xl">
             Meet Our Team Members
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[#5A6478]">
-            Founders plus trusted specialists — keep delivery lean until pipeline
-            is predictable.
+            Founders and engineers who stay close to the work — sharp delivery,
+            clear ownership, no bloated layers.
           </p>
         </motion.div>
 
         <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex py-2">
+          <div className="flex py-4">
             {loop.map((member, i) => (
               <MemberCard key={`${member.name}-${i}`} member={member} />
             ))}

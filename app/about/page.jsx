@@ -113,10 +113,12 @@ export default function AboutPage() {
           <h2 className="font-display mb-8 text-center text-3xl font-bold sm:text-4xl">
             Core team
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {TEAM.map((m) => (
-              <div
+              <motion.div
                 key={m.name}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="rounded-3xl border border-white/10 bg-white/5 p-6"
               >
                 <div className="mb-4 font-display text-xl font-bold text-[#7EB6FF]">
@@ -125,7 +127,7 @@ export default function AboutPage() {
                 <h3 className="font-semibold">{m.name}</h3>
                 <p className="mt-1 text-sm text-[#7EB6FF]">{m.role}</p>
                 <p className="mt-2 text-sm text-white/60">{m.focus}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
           <div className="mt-12 text-center">

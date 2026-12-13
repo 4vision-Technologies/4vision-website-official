@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import AboutUs from "@/Components/AboutUs";
+import FeatureTouch from "@/Components/FeatureTouch";
 import Services from "@/Components/Services";
 import Projects from "@/Components/Projects";
 import TechStack from "@/Components/TechStack";
@@ -37,9 +38,9 @@ function VantaNet() {
         scaleMobile: 1,
         color: 0x2b59ff,
         backgroundColor: 0xffffff,
-        points: 9,
-        maxDistance: 22,
-        spacing: 18,
+        points: 12,
+        maxDistance: 24,
+        spacing: 16,
         showDots: true,
       });
     };
@@ -225,7 +226,7 @@ export default function Home() {
     <>
       <section
         id="home"
-        className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white"
+        className="relative flex min-h-[calc(100svh-5.5rem)] flex-col justify-center overflow-hidden bg-white"
       >
         <VantaNet />
         <FallingLines />
@@ -234,7 +235,7 @@ export default function Home() {
           style={{ background: "linear-gradient(to bottom, transparent, #ffffff)" }}
         />
 
-        <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-4xl flex-col items-center justify-center px-6 py-32 text-center sm:px-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 sm:py-20">
           <motion.p
             className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#2B59FF] sm:text-sm"
             initial={{ opacity: 0, y: 20 }}
@@ -245,7 +246,7 @@ export default function Home() {
           </motion.p>
 
           <motion.h1
-            className="font-display mb-6 w-full text-[clamp(2rem,6.5vw,5rem)] font-bold leading-[1.08] tracking-tight text-[#0B132B]"
+            className="font-display mb-6 w-full text-[clamp(2rem,6vw,4.75rem)] font-bold leading-[1.1] tracking-tight text-[#0B132B]"
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -261,8 +262,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            A Pakistan-based engineering team building reliable Flutter apps, web
-            platforms, and backend systems for businesses at home and abroad.
+            Pakistan-based software partners building premium Flutter apps, web
+            platforms, and backend systems for ambitious businesses — locally and
+            worldwide.
           </motion.p>
 
           <motion.div
@@ -271,18 +273,18 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.45 }}
           >
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/Contact"
-                className="btn-primary inline-flex rounded-full px-8 py-3.5 text-sm font-bold shadow-md sm:text-base"
+                className="btn-primary inline-flex rounded-full px-8 py-3.5 text-sm font-bold sm:text-base"
               >
                 Get Started
               </Link>
             </motion.div>
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/portfolio"
-                className="inline-flex rounded-full border border-[#0B132B] bg-white px-8 py-3.5 text-sm font-bold text-[#0B132B] transition hover:border-[#2B59FF] hover:text-[#2B59FF] sm:text-base"
+                className="btn-ghost inline-flex rounded-full px-8 py-3.5 text-sm font-bold sm:text-base"
               >
                 Our Work
               </Link>
@@ -293,6 +295,7 @@ export default function Home() {
 
       <MarqueeStrip />
       <AboutUs />
+      <FeatureTouch />
       <Services />
       <Projects />
       <TechStack />

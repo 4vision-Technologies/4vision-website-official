@@ -21,7 +21,7 @@ import {
   SiGraphql,
   SiRedis,
 } from "react-icons/si";
-import { TECH_ROW_1, TECH_ROW_2 } from "@/lib/data";
+import { STATS, TECH_ROW_1, TECH_ROW_2 } from "@/lib/data";
 
 const ICONS = {
   SiFlutter,
@@ -45,7 +45,7 @@ const ICONS = {
 function TechCard({ tech }) {
   const Icon = ICONS[tech.icon];
   return (
-    <div className="mx-2 flex-shrink-0 rounded-2xl border border-slate-200 bg-white px-5 py-3 transition hover:border-slate-400 hover:shadow-md md:mx-3 md:px-7 md:py-4">
+    <div className="surface surface-lift mx-2 flex-shrink-0 rounded-2xl px-5 py-3 md:mx-3 md:px-7 md:py-4">
       <div className="flex items-center gap-3">
         {Icon && <Icon size={28} color={tech.color} className="shrink-0" />}
         <span className="whitespace-nowrap text-base font-bold text-gray-800 md:text-lg">
@@ -85,7 +85,7 @@ export default function TechStack() {
   );
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-20 md:py-28">
+    <section className="ambient relative overflow-hidden bg-white py-16 sm:py-20 md:py-28">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-20">
           <motion.div
@@ -95,24 +95,26 @@ export default function TechStack() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="mb-6 inline-block rounded-full border border-[#0B132B] px-5 py-2 text-sm font-semibold">
-              Technology
-            </span>
+            <span className="pill mb-6">Technology</span>
             <h2 className="font-display mb-4 text-4xl font-bold text-[#0B132B] sm:text-5xl">
               Our Technology Stack
             </h2>
             <p className="mb-8 text-[#5A6478]">
-              Modern tools for scalable Flutter apps, web platforms, and backend
-              systems — chosen for reliability, not hype.
+              A proven stack for scalable Flutter apps, web platforms, and backend
+              systems — chosen for reliability, speed, and long-term maintainability.
             </p>
             <div className="flex gap-8">
               <div>
-                <div className="font-display text-3xl font-bold text-[#2B59FF]">15+</div>
+                <div className="font-display text-3xl font-bold text-[#2B59FF]">
+                  {STATS.technologies}+
+                </div>
                 <div className="text-sm text-[#5A6478]">Technologies</div>
               </div>
               <div>
-                <div className="font-display text-3xl font-bold text-[#2B59FF]">5+</div>
-                <div className="text-sm text-[#5A6478]">Years Experience*</div>
+                <div className="font-display text-3xl font-bold text-[#2B59FF]">
+                  {STATS.experience}+
+                </div>
+                <div className="text-sm text-[#5A6478]">Years Experience</div>
               </div>
             </div>
           </motion.div>

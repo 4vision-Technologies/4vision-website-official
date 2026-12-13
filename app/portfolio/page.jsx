@@ -17,8 +17,8 @@ export default function PortfolioPage() {
             Selected product work
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-[#5A6478]">
-            Dummy case studies for layout and sales conversations. Replace with
-            real projects, screenshots, and client permission before public launch.
+            A curated look at products we build across mobile, web, and SaaS —
+            designed for clarity, performance, and business impact.
           </p>
         </div>
       </section>
@@ -52,6 +52,11 @@ export default function PortfolioPage() {
                 <p className="mt-3 leading-relaxed text-[#5A6478]">
                   {project.description}
                 </p>
+                {project.result && (
+                  <p className="mt-3 text-sm font-semibold text-[#2B59FF]">
+                    Outcome: {project.result}
+                  </p>
+                )}
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((s) => (
                     <span

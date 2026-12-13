@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -28,12 +29,21 @@ export default function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           <div className="flex flex-col gap-5">
-            <div>
-              <div className="font-display text-2xl font-bold tracking-tight">
-                4VISION
-              </div>
-              <div className="mt-1 text-xs font-semibold tracking-[0.32em] text-[#7EB6FF]">
-                TECHNOLOGIES
+            <div className="inline-flex items-center gap-3 rounded-2xl bg-white px-3 py-2">
+              <Image
+                src="/logo-icon.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 object-contain"
+              />
+              <div className="leading-none">
+                <div className="font-display text-lg font-bold tracking-tight text-[#0B132B]">
+                  4VISION
+                </div>
+                <div className="mt-0.5 text-[9px] font-semibold tracking-[0.28em] text-[#2B59FF]">
+                  TECHNOLOGIES
+                </div>
               </div>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-white/70">
@@ -41,7 +51,7 @@ export default function Footer() {
             </p>
             <div className="mt-1 flex flex-col gap-3 text-sm">
               <a
-                href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+                href={`tel:${BRAND.phoneRaw}`}
                 className="flex items-center gap-3 text-white/85 hover:text-white"
               >
                 <FiPhone className="shrink-0" />
