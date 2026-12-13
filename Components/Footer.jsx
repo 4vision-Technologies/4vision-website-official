@@ -37,12 +37,13 @@ export default function Footer() {
                 height={44}
                 className="h-11 w-11 object-contain"
               />
-              <div className="leading-none">
-                <div className="font-display text-lg font-bold tracking-tight text-[#0B132B]">
-                  4VISION
+              <div className="flex flex-col justify-center leading-none">
+                <div className="font-display text-[1.25rem] font-bold tracking-[-0.03em] text-[#0B132B]">
+                  <span className="brand-text-gradient">4</span>
+                  <span>VISION</span>
                 </div>
-                <div className="mt-0.5 text-[9px] font-semibold tracking-[0.28em] text-[#2B59FF]">
-                  TECHNOLOGIES
+                <div className="mt-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-[#2B59FF]">
+                  Technologies
                 </div>
               </div>
             </div>

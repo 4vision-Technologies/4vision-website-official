@@ -31,21 +31,26 @@ export default function Navbar() {
         }`}
       >
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6">
-          <Link href="/" className="relative z-10 flex items-center gap-2.5">
+          <Link
+            href="/"
+            className="group relative z-10 flex items-center gap-3"
+            aria-label="4Vision Technologies"
+          >
             <Image
               src="/logo-icon.png"
               alt=""
-              width={44}
-              height={44}
-              className="h-10 w-10 object-contain sm:h-11 sm:w-11"
+              width={48}
+              height={48}
+              className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
               priority
             />
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-lg font-bold tracking-tight text-[#0B132B] sm:text-xl">
-                4VISION
+            <div className="flex flex-col justify-center leading-none">
+              <span className="font-display text-[1.35rem] font-bold tracking-[-0.03em] text-[#0B132B] sm:text-[1.55rem]">
+                <span className="brand-text-gradient">4</span>
+                <span>VISION</span>
               </span>
-              <span className="mt-0.5 text-[9px] font-semibold tracking-[0.28em] text-[#2B59FF] sm:text-[10px]">
-                TECHNOLOGIES
+              <span className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.34em] text-[#2B59FF] sm:text-[0.68rem] sm:tracking-[0.38em]">
+                Technologies
               </span>
             </div>
           </Link>
