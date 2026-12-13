@@ -64,10 +64,15 @@ export default function Footer() {
                 <FiMail className="shrink-0" />
                 {BRAND.email}
               </a>
-              <div className="flex items-start gap-3 text-white/85">
+              <a
+                href={BRAND.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-white/85 transition hover:text-white"
+              >
                 <FiMapPin className="mt-0.5 shrink-0" />
                 {BRAND.address}
-              </div>
+              </a>
             </div>
           </div>
 

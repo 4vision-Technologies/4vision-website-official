@@ -2,6 +2,9 @@
 
 Company website for **4Vision Technologies** — Building Digital Products. Empowering Businesses.
 
+**Location:** Gohar Town, Bahawalpur, Pakistan  
+**Email:** 4visiontechinfo@gmail.com · **Phone:** +92 308 0698818
+
 ## Stack
 
 - Next.js (App Router)

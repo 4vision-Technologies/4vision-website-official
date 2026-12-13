@@ -42,10 +42,15 @@ export default function ContactUs() {
               <FiMail className="text-[#2B59FF]" size={20} />
               {BRAND.email}
             </a>
-            <div className="surface flex items-center gap-3 rounded-2xl px-5 py-4 text-[#0B132B]">
+            <a
+              href={BRAND.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="surface surface-lift flex items-center gap-3 rounded-2xl px-5 py-4 text-[#0B132B]"
+            >
               <FiMapPin className="text-[#2B59FF]" size={20} />
               {BRAND.address}
-            </div>
+            </a>
           </div>
         </motion.div>
 

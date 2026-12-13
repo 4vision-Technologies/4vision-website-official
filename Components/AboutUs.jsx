@@ -21,7 +21,7 @@ const cards = [
   {
     icon: HiOutlineGlobeAlt,
     title: "Local + global",
-    text: "Serving Pakistan SMEs and international clients with the same bar.",
+    text: "Based in Bahawalpur — serving Pakistan and international clients with the same bar.",
   },
 ];
 

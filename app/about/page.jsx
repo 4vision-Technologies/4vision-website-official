@@ -40,10 +40,10 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            4Vision Technologies is a Pakistan-based software company building
+            4Vision Technologies is a Bahawalpur-based software company building
             reliable apps and platforms for local and international clients —
             engineering led by Muhammad Ayaz Aslam, business and operations led by
-            Mahtab Randhawa.
+            Mahtab Randhawa. Based in Gohar Town, Bahawalpur.
           </motion.p>
         </div>
       </section>

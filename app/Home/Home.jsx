@@ -11,6 +11,7 @@ import TechStack from "@/Components/TechStack";
 import TeamMembers from "@/Components/TeamMembers";
 import Testimonials from "@/Components/Testimonials";
 import ContactUs from "@/Components/ContactUs";
+import FinalCTA from "@/Components/FinalCTA";
 import { SERVICES_MARQUEE } from "@/lib/data";
 
 function VantaNet() {
@@ -262,7 +263,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            Pakistan-based software partners building premium Flutter apps, web
+            Bahawalpur-based software partners building premium Flutter apps, web
             platforms, and backend systems for ambitious businesses — locally and
             worldwide.
           </motion.p>
@@ -302,6 +303,7 @@ export default function Home() {
       <TeamMembers />
       <Testimonials />
       <ContactUs />
+      <FinalCTA />
     </>
   );
 }

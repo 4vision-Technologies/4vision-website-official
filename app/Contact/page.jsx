@@ -60,7 +60,12 @@ export default function ContactPage() {
                 <div className="font-semibold text-[#0B132B]">{BRAND.email}</div>
               </div>
             </a>
-            <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4">
+            <a
+              href={BRAND.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4 transition hover:border-[#2B59FF]"
+            >
               <FiMapPin className="text-[#2B59FF]" size={20} />
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wide text-[#5A6478]">
@@ -68,7 +73,7 @@ export default function ContactPage() {
                 </div>
                 <div className="font-semibold text-[#0B132B]">{BRAND.address}</div>
               </div>
-            </div>
+            </a>
             <a
               href={wa}
               target="_blank"
