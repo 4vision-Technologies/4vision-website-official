@@ -101,7 +101,7 @@ export default function TechStack() {
             </h2>
             <p className="mb-8 text-[#5A6478]">
               A proven stack for scalable Flutter apps, web platforms, and backend
-              systems — chosen for reliability, speed, and long-term maintainability.
+              systems, chosen for reliability, speed, and long-term maintainability.
             </p>
             <div className="flex gap-8">
               <div>

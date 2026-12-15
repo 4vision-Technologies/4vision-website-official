@@ -88,7 +88,7 @@ export default function Projects() {
               Live apps we shipped
             </h2>
             <p className="mt-4 max-w-xl text-[#5A6478]">
-              Real products on Google Play and the App Store — Flutter builds with
+              Real products on Google Play and the App Store, Flutter builds with
               clear UX, solid delivery, and production polish.
             </p>
           </motion.div>

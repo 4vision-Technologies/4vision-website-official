@@ -31,7 +31,7 @@ export default function ServicesPage() {
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-[#5A6478]">
             Start with what we can confidently deliver: Flutter apps, web
-            platforms, APIs, and custom systems — then expand with trusted partners.
+            platforms, APIs, and custom systems, then expand with trusted partners.
           </p>
         </div>
       </section>

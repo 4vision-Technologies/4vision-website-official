@@ -24,7 +24,7 @@ export default function ContactUs() {
           </h2>
           <p className="mb-8 max-w-md text-[#5A6478]">
             Share what you want to build. We reply with smart questions and a clear
-            next step — not a generic sales dump.
+            next step, not a generic sales dump.
           </p>
 
           <div className="space-y-3">
@@ -117,7 +117,7 @@ export default function ContactUs() {
           </button>
           {sent && (
             <p className="mt-3 text-center text-sm text-[#5A6478]">
-              Thanks — we&apos;ll get back to you at {BRAND.email}.
+              Thanks, we&apos;ll get back to you at {BRAND.email}.
             </p>
           )}
         </motion.form>

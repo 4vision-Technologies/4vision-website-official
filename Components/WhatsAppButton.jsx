@@ -6,7 +6,7 @@ import { BRAND } from "@/lib/data";
 
 export default function WhatsAppButton() {
   const href = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
-    "Hi 4Vision — I’d like to discuss a project."
+    "Hi 4Vision, I’d like to discuss a project."
   )}`;
 
   return (

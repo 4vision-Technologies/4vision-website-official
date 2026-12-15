@@ -21,7 +21,7 @@ const cards = [
   {
     icon: HiOutlineGlobeAlt,
     title: "Local + global",
-    text: "Based in Bahawalpur — serving Pakistan and international clients with the same bar.",
+    text: "Based in Bahawalpur, serving Pakistan and international clients with the same bar.",
   },
 ];
 
@@ -101,7 +101,7 @@ export default function AboutUs() {
           </h2>
           <p className="mb-4 text-base leading-relaxed text-[#5A6478]">
             We are a focused software house for mobile apps, web platforms, and
-            backend systems — lean by design, precise on scope, and serious about
+            backend systems, lean by design, precise on scope, and serious about
             delivery quality.
           </p>
           <p className="mb-8 text-base leading-relaxed text-[#5A6478]">

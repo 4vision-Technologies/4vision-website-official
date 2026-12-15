@@ -16,7 +16,7 @@ export default function PortfolioPage() {
             Live products on the stores
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-[#5A6478]">
-            Real Flutter apps shipping on Google Play and the App Store —
+            Real Flutter apps shipping on Google Play and the App Store,
             health, family habits, real estate, mobility, and games.
           </p>
         </div>

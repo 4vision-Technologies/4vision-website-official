@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { PROCESS_STEPS, TEAM } from "@/lib/data";
 import { FaArrowRight } from "react-icons/fa";
+import MemberPhoto from "@/Components/MemberPhoto";
 
 export default function AboutPage() {
   return (
@@ -42,7 +43,7 @@ export default function AboutPage() {
             transition={{ delay: 0.1 }}
           >
             4Vision Technologies is a Bahawalpur-based software company building
-            reliable apps and platforms for local and international clients —
+            reliable apps and platforms for local and international clients,
             led by CEO Muhammad Ayaz Aslam, COO Mahtab Randhawa, and CTO Hanan Ali.
             Based in Gohar Town, Bahawalpur.
           </motion.p>
@@ -55,17 +56,23 @@ export default function AboutPage() {
             {
               name: "Muhammad Ayaz Aslam",
               role: "CEO",
-              text: "Company vision, product direction, and leadership — aligning engineering and business around clear delivery.",
+              text: "Company vision, product direction, and leadership, aligning engineering and business around clear delivery.",
+              image: "/images/ayaz.jpeg",
+              initials: "AA",
             },
             {
               name: "Mahtab Randhawa",
               role: "COO",
               text: "Operations, client success, proposals, project coordination, and day-to-day commercial execution.",
+              image: "/images/mahtab.jpeg",
+              initials: "MR",
             },
             {
               name: "Hanan Ali",
               role: "CTO",
               text: "Engineering leadership, architecture, mobile and web delivery, and technical quality across products.",
+              image: "/images/hanan.jpeg",
+              initials: "HA",
             },
           ].map((f, i) => (
             <motion.div
@@ -76,12 +83,27 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
             >
-              <div
-                className="mb-5 h-1.5 w-16 rounded-full"
-                style={{
-                  background: "linear-gradient(90deg,#00C6FF,#2B59FF,#7B5CFF)",
-                }}
-              />
+              {f.name === "Muhammad Ayaz Aslam" ? (
+                <div className="relative mb-5 h-36 w-36 overflow-hidden rounded-2xl bg-[#EEF1F8] shadow-md ring-1 ring-black/5">
+                  <Image
+                    src="/images/ayaz.jpeg"
+                    alt="Muhammad Ayaz Aslam"
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="144px"
+                  />
+                </div>
+              ) : (
+                <div className="mb-5">
+                  <MemberPhoto
+                    src={f.image}
+                    alt={f.name}
+                    initials={f.initials}
+                    className="h-36 w-36"
+                  />
+                </div>
+              )}
               <h2 className="font-display text-2xl font-bold text-[#0B132B]">
                 {f.name}
               </h2>
@@ -127,21 +149,14 @@ export default function AboutPage() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="rounded-3xl border border-white/10 bg-white/5 p-6"
               >
-                {m.image ? (
-                  <div className="relative mb-4 h-24 w-24 overflow-hidden rounded-2xl ring-1 ring-white/15">
-                    <Image
-                      src={m.image}
-                      alt={m.name}
-                      fill
-                      className="object-cover object-top"
-                      sizes="96px"
-                    />
-                  </div>
-                ) : (
-                  <div className="mb-4 font-display text-xl font-bold text-[#7EB6FF]">
-                    {m.initials}
-                  </div>
-                )}
+                <div className="mb-4">
+                  <MemberPhoto
+                    src={m.image}
+                    alt={m.name}
+                    initials={m.initials}
+                    className="h-24 w-24"
+                  />
+                </div>
                 <h3 className="font-semibold">{m.name}</h3>
                 <p className="mt-1 text-sm text-[#7EB6FF]">{m.role}</p>
                 <p className="mt-2 text-sm text-white/60">{m.focus}</p>

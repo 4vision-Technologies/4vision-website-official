@@ -264,7 +264,7 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.3 }}
           >
             Bahawalpur-based software partners building premium Flutter apps, web
-            platforms, and backend systems for ambitious businesses — locally and
+            platforms, and backend systems for ambitious businesses, locally and
             worldwide.
           </motion.p>
 

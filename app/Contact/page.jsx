@@ -9,7 +9,7 @@ import { BRAND } from "@/lib/data";
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
   const wa = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
-    "Hi 4Vision — I’d like to discuss a project."
+    "Hi 4Vision, I’d like to discuss a project."
   )}`;
 
   return (
@@ -97,9 +97,9 @@ export default function ContactPage() {
               const email = fd.get("email");
               const budget = fd.get("budget");
               const message = fd.get("message");
-              const subject = encodeURIComponent(`Project inquiry — ${name}`);
+              const subject = encodeURIComponent(`Project inquiry, ${name}`);
               const body = encodeURIComponent(
-                `Name: ${name}\nCompany/Project: ${company}\nEmail: ${email}\nBudget: ${budget || "—"}\n\n${message}`
+                `Name: ${name}\nCompany/Project: ${company}\nEmail: ${email}\nBudget: ${budget || "N/A"}\n\n${message}`
               );
               window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
               setSent(true);
@@ -146,7 +146,7 @@ export default function ContactPage() {
             </button>
             {sent && (
               <p className="mt-3 text-center text-sm text-[#5A6478]">
-                Thanks — we&apos;ll reply at {BRAND.email} shortly.
+                Thanks, we&apos;ll reply at {BRAND.email} shortly.
               </p>
             )}
           </motion.form>

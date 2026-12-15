@@ -106,7 +106,7 @@ export default function Footer() {
               Subscribe to Newsletter
             </h3>
             <p className="mb-4 text-sm text-white/65">
-              Product notes, case studies, and launch updates — no spam.
+              Product notes, case studies, and launch updates, no spam.
             </p>
             <form
               onSubmit={(e) => {

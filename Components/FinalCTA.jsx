@@ -38,7 +38,7 @@ export default function FinalCTA() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
             Tell us about your app or platform. We&apos;ll reply with clear next
-            steps from Gohar Town, Bahawalpur — serving clients worldwide.
+            steps from Gohar Town, Bahawalpur, serving clients worldwide.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link

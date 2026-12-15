@@ -20,7 +20,7 @@ const manrope = Manrope({
 export const metadata = {
   title: "4Vision Technologies | Building Digital Products",
   description:
-    "Premium Flutter apps, web platforms, and backend systems by 4Vision Technologies — Bahawalpur-based partners for businesses worldwide.",
+    "Premium Flutter apps, web platforms, and backend systems by 4Vision Technologies, Bahawalpur-based partners for businesses worldwide.",
   icons: {
     icon: [
       { url: "/favicon-32.png?v=2", sizes: "32x32", type: "image/png" },

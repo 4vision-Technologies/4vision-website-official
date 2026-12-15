@@ -13,7 +13,7 @@ const FEATURES = [
     icon: HiOutlineClipboardCheck,
     eyebrow: "Scoped delivery",
     title: "Plan with precision",
-    text: "Clear milestones, written deliverables, and no vague promises — so everyone knows what ships and when.",
+    text: "Clear milestones, written deliverables, and no vague promises, so everyone knows what ships and when.",
     points: [
       "Discovery before estimates",
       "Exclusions documented upfront",
@@ -57,7 +57,7 @@ export default function FeatureTouch() {
             Product craft, without the chaos.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#5A6478] sm:text-lg">
-            A calm, clear process — the same polish you expect from a premium
+            A calm, clear process, the same polish you expect from a premium
             product experience, applied to how we build software.
           </p>
         </motion.div>
