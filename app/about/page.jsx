@@ -43,24 +43,29 @@ export default function AboutPage() {
           >
             4Vision Technologies is a Bahawalpur-based software company building
             reliable apps and platforms for local and international clients —
-            engineering led by Muhammad Ayaz Aslam, business and operations led by
-            Mahtab Randhawa. Based in Gohar Town, Bahawalpur.
+            led by CEO Muhammad Ayaz Aslam, COO Mahtab Randhawa, and CTO Hanan Ali.
+            Based in Gohar Town, Bahawalpur.
           </motion.p>
         </div>
       </section>
 
       <section className="border-y border-slate-100 bg-[#F4F7FC] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
           {[
             {
               name: "Muhammad Ayaz Aslam",
-              role: "Technical Founder · CTO",
-              text: "Flutter and mobile development, web platforms, backend/API architecture, estimates, code quality, and engineering delivery.",
+              role: "CEO",
+              text: "Company vision, product direction, and leadership — aligning engineering and business around clear delivery.",
             },
             {
               name: "Mahtab Randhawa",
-              role: "Business & Operations Founder",
-              text: "Client acquisition and communication, proposals, project coordination, commercial discussions, and day-to-day operations.",
+              role: "COO",
+              text: "Operations, client success, proposals, project coordination, and day-to-day commercial execution.",
+            },
+            {
+              name: "Hanan Ali",
+              role: "CTO",
+              text: "Engineering leadership, architecture, mobile and web delivery, and technical quality across products.",
             },
           ].map((f, i) => (
             <motion.div

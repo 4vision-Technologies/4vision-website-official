@@ -52,8 +52,8 @@ export default function AboutUs() {
               Building digital products that businesses can trust.
             </h2>
             <p className="relative mb-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
-              Founded by an engineer and an operator — technical delivery led by
-              Muhammad Ayaz Aslam, business and client work led by Mahtab Randhawa.
+              Led by CEO Muhammad Ayaz Aslam, with COO Mahtab Randhawa on operations
+              and CTO Hanan Ali driving engineering.
             </p>
             <ul className="relative mb-8 space-y-2.5 text-sm text-white/80">
               {[

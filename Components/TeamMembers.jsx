@@ -76,7 +76,7 @@ export default function TeamMembers() {
             Meet Our Team Members
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[#5A6478]">
-            Founders and engineers who stay close to the work — sharp delivery,
+            Leadership and engineers who stay close to the work — sharp delivery,
             clear ownership, no bloated layers.
           </p>
         </motion.div>
