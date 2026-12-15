@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { PROCESS_STEPS, TEAM } from "@/lib/data";
@@ -121,9 +122,21 @@ export default function AboutPage() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="rounded-3xl border border-white/10 bg-white/5 p-6"
               >
-                <div className="mb-4 font-display text-xl font-bold text-[#7EB6FF]">
-                  {m.initials}
-                </div>
+                {m.image ? (
+                  <div className="relative mb-4 h-24 w-24 overflow-hidden rounded-2xl ring-1 ring-white/15">
+                    <Image
+                      src={m.image}
+                      alt={m.name}
+                      fill
+                      className="object-cover object-top"
+                      sizes="96px"
+                    />
+                  </div>
+                ) : (
+                  <div className="mb-4 font-display text-xl font-bold text-[#7EB6FF]">
+                    {m.initials}
+                  </div>
+                )}
                 <h3 className="font-semibold">{m.name}</h3>
                 <p className="mt-1 text-sm text-[#7EB6FF]">{m.role}</p>
                 <p className="mt-2 text-sm text-white/60">{m.focus}</p>

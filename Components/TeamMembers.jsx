@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
@@ -13,16 +14,28 @@ function MemberCard({ member }) {
       transition={{ type: "spring", stiffness: 320, damping: 22 }}
       className="surface mx-3 w-[240px] flex-shrink-0 rounded-3xl p-6 sm:w-[260px]"
     >
-      <motion.div
-        whileHover={{ rotate: 4 }}
-        className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl font-display text-2xl font-bold text-white shadow-md"
-        style={{
-          background:
-            "linear-gradient(135deg, #00C6FF 0%, #2B59FF 55%, #7B5CFF 100%)",
-        }}
-      >
-        {member.initials}
-      </motion.div>
+      {member.image ? (
+        <div className="relative mb-5 h-28 w-28 overflow-hidden rounded-2xl shadow-md ring-1 ring-black/5">
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            className="object-cover object-top"
+            sizes="112px"
+          />
+        </div>
+      ) : (
+        <motion.div
+          whileHover={{ rotate: 4 }}
+          className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl font-display text-2xl font-bold text-white shadow-md"
+          style={{
+            background:
+              "linear-gradient(135deg, #00C6FF 0%, #2B59FF 55%, #7B5CFF 100%)",
+          }}
+        >
+          {member.initials}
+        </motion.div>
+      )}
       <h3 className="font-display text-lg font-bold text-[#0B132B]">
         {member.name}
       </h3>
