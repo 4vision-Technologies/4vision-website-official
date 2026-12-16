@@ -83,27 +83,16 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
             >
-              {f.name === "Muhammad Ayaz Aslam" ? (
-                <div className="relative mb-5 h-36 w-36 overflow-hidden rounded-2xl bg-[#EEF1F8] shadow-md ring-1 ring-black/5">
-                  <Image
-                    src="/images/ayaz.jpeg"
-                    alt="Muhammad Ayaz Aslam"
-                    fill
-                    priority
-                    className="object-cover object-top"
-                    sizes="144px"
-                  />
-                </div>
-              ) : (
-                <div className="mb-5">
-                  <MemberPhoto
-                    src={f.image}
-                    alt={f.name}
-                    initials={f.initials}
-                    className="h-36 w-36"
-                  />
-                </div>
-              )}
+              <div className="relative mb-5 h-36 w-36 overflow-hidden rounded-2xl bg-[#EEF1F8] shadow-md ring-1 ring-black/5">
+                <Image
+                  src={f.image}
+                  alt={f.name}
+                  fill
+                  priority={f.name === "Muhammad Ayaz Aslam"}
+                  className="object-cover object-top"
+                  sizes="144px"
+                />
+              </div>
               <h2 className="font-display text-2xl font-bold text-[#0B132B]">
                 {f.name}
               </h2>
