@@ -3,25 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { NAV_LINKS } from "@/lib/data";
-
-/* The <html> class is the source of truth for the theme. */
-function subscribeTheme(callback) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  return () => observer.disconnect();
-}
-
-const isDarkNow = () => document.documentElement.classList.contains("dark");
+import { isDarkNow, useIsDark } from "@/lib/useIsDark";
 
 function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribeTheme, isDarkNow, () => false);
+  const dark = useIsDark();
 
   const toggle = () => {
     const next = !isDarkNow();

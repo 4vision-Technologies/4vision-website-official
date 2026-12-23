@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import { FaArrowRight } from "react-icons/fa";
 import { HOME_SERVICES } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
@@ -10,93 +11,218 @@ export default function Services() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="services" className="section-pad bg-background">
-        <div className="mx-auto max-w-7xl">
+      <section
+        id="services"
+        aria-labelledby="services-title"
+        className="section-pad overflow-hidden bg-background"
+      >
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+
+          {/* Left: Section introduction */}
           <motion.div
-            className="mb-12"
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={viewportOnce}
+            className="lg:col-span-4 lg:pt-3"
           >
-            <span className="pill mb-6">Our Services</span>
-            <h2 className="text-4xl font-bold leading-tight text-foreground sm:text-5xl md:text-6xl">
-              Services We Can
-              <br />
-              Help You With
+            <span className="pill mb-6 inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-growth"
+              />
+              Our services
+            </span>
+
+            <h2
+              id="services-title"
+              className="max-w-lg text-4xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]"
+            >
+              Expertise that
+              <span className="block text-primary">
+                moves business forward.
+              </span>
             </h2>
+
+            <p className="mt-6 max-w-md text-base leading-8 text-muted sm:text-lg">
+              From building digital products to creating scalable
+              technology solutions, we help turn complex ideas into
+              meaningful results.
+            </p>
+
+            <div className="mt-9 border-t border-border pt-6">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                What we bring together
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-medium text-foreground">
+                <span>Strategy</span>
+                <span className="text-primary">/</span>
+                <span>Design</span>
+                <span className="text-primary">/</span>
+                <span>Engineering</span>
+                <span className="text-primary">/</span>
+                <span>Growth</span>
+              </div>
+            </div>
+
+            <p className="mt-8 max-w-xs text-sm leading-6 text-muted">
+              Explore our capabilities and find the right expertise for
+              your next project.
+            </p>
           </motion.div>
 
-          <div className="flex flex-col gap-3 md:h-[380px] md:flex-row">
-            {HOME_SERVICES.map((service, index) => {
-              const isActive = active === index;
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  // Opens on mouse hover; click and keyboard use the button
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setActive(index)}
-                  className={`relative min-w-0 overflow-hidden rounded-xl text-white md:basis-0 md:[transition:flex-grow_600ms_cubic-bezier(0.22,1,0.36,1),background-color_300ms] motion-reduce:md:transition-none ${
-                    isActive
-                      ? "bg-[#1d4ed8] md:grow-[3]"
-                      : "bg-[#0f172a] md:grow-[0.5] dark:bg-surface"
-                  }`}
-                >
-                  <div className="flex h-full flex-col p-6 md:p-7">
-                    <span
-                      aria-hidden
-                      className="font-mono text-4xl font-medium text-white/90 md:text-5xl"
-                    >
-                      {service.id}
-                    </span>
+          {/* Right: Interactive services */}
+          <div className="min-w-0 lg:col-span-8">
+            <div
+              className="flex flex-col gap-3 md:h-[430px] md:flex-row md:gap-3"
+              aria-label="Explore our services"
+            >
+              {HOME_SERVICES.map((service, index) => {
+                const isActive = active === index;
 
-                    <h3
-                      className={`mt-4 text-xl font-bold md:mt-auto ${
-                        isActive ? "md:text-2xl" : "md:self-center md:text-lg"
+                return (
+                  <motion.article
+                    key={service.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    onPointerEnter={(event) => {
+                      if (
+                        event.pointerType === "mouse" &&
+                        window.matchMedia("(min-width: 768px)").matches
+                      ) {
+                        setActive(index);
+                      }
+                    }}
+                    style={{
+                      flexGrow: isActive ? 3 : 0.85,
+                    }}
+                    className={`group relative min-h-[88px] min-w-0 overflow-hidden border transition-[background-color,border-color,flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-0 md:basis-0 motion-reduce:transition-none ${
+                      isActive
+                        ? "border-primary bg-primary text-on-primary"
+                        : "border-border bg-surface text-foreground hover:border-primary/50"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      aria-controls={`service-panel-${service.id}`}
+                      aria-label={`${service.title}. ${
+                        isActive ? "Currently selected" : "View service details"
                       }`}
+                      onClick={() => setActive(index)}
+                      onFocus={() => setActive(index)}
+                      className="flex h-full w-full cursor-pointer flex-col p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-6"
                     >
-                      {/* The after element makes the whole panel clickable */}
-                      <button
-                        type="button"
-                        aria-expanded={isActive}
-                        aria-controls={`service-${service.id}`}
-                        onClick={() => setActive(index)}
-                        onFocus={() => setActive(index)}
-                        className="cursor-pointer text-left after:absolute after:inset-0"
-                      >
-                        {/* Rotate the text only, so the click area stays full size */}
+                      {/* Service number and indicator */}
+                      <div className="flex items-center justify-between">
                         <span
-                          className={
-                            isActive ? "" : "md:inline-block md:rotate-180 md:[writing-mode:vertical-rl]"
-                          }
+                          className={`font-mono text-3xl font-medium tabular-nums tracking-tight sm:text-4xl ${
+                            isActive
+                              ? "text-on-primary"
+                              : "text-muted/70"
+                          }`}
+                        >
+                          {service.id}
+                        </span>
+
+                        <span
+                          className={`flex h-9 w-9 items-center justify-center border transition-all duration-300 ${
+                            isActive
+                              ? "rotate-0 border-white/30 bg-white/10 text-on-primary"
+                              : "-rotate-45 border-border text-muted group-hover:border-primary group-hover:text-primary"
+                          }`}
+                        >
+                          <FaArrowRight size={12} aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      {/* Service title */}
+                      <div
+                        className={`mt-5 transition-all duration-500 md:mt-auto ${
+                          isActive
+                            ? "md:mb-1"
+                            : "md:origin-bottom-left md:-rotate-90 md:translate-x-2 md:translate-y-0"
+                        }`}
+                      >
+                        <h3
+                          className={`font-bold leading-tight tracking-tight ${
+                            isActive
+                              ? "text-xl sm:text-2xl"
+                              : "text-lg md:whitespace-nowrap md:text-base"
+                          }`}
                         >
                           {service.title}
-                        </span>
-                      </button>
-                    </h3>
-
-                    <div
-                      id={`service-${service.id}`}
-                      className={`grid transition-all duration-500 ${
-                        isActive
-                          ? "visible grid-rows-[1fr] opacity-100"
-                          : "invisible grid-rows-[0fr] opacity-0 md:hidden"
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        {/* Fixed width stops text re-wrapping while the panel grows */}
-                        <p className="pt-3 leading-relaxed text-white/85 md:w-[17rem] lg:w-[26rem]">
-                          {service.description}
-                        </p>
+                        </h3>
                       </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+
+                      {/* Expanded description */}
+                      <div
+                        id={`service-panel-${service.id}`}
+                        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                          isActive
+                            ? "visible grid-rows-[1fr] opacity-100"
+                            : "invisible grid-rows-[0fr] opacity-0"
+                        }`}
+                        aria-hidden={!isActive}
+                      >
+                        <div className="min-h-0 overflow-hidden">
+                          <p
+                            className={`max-w-md pt-4 text-sm leading-7 ${
+                              isActive
+                                ? "text-on-primary/85"
+                                : "text-muted"
+                            }`}
+                          >
+                            {service.description}
+                          </p>
+
+                          <div className="mt-6 flex items-center gap-2 border-t border-white/20 pt-4">
+                            <span className="h-1 w-1 rounded-full bg-current" />
+                            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-on-primary/75">
+                              Our expertise
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                  </motion.article>
+                );
+              })}
+            </div>
+
+            {/* Service navigation indicator */}
+            <div
+              className="mt-5 flex items-center justify-between gap-4"
+              aria-label="Selected service"
+            >
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                Explore capabilities
+              </p>
+
+              <div className="flex items-center gap-2">
+                {HOME_SERVICES.map((service, index) => (
+                  <button
+                    key={service.id}
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={`Select service ${service.id}`}
+                    aria-pressed={active === index}
+                    className={`h-1.5 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      active === index
+                        ? "w-8 bg-primary"
+                        : "w-3 bg-border-strong hover:bg-primary/60"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
