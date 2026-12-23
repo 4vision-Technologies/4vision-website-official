@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { BRAND, NAV_LINKS } from "@/lib/data";
 
@@ -17,6 +17,12 @@ const linkClass = "text-muted transition-colors hover:text-primary";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [year, setYear] = useState(2026);
+
+  /* Computed after mount so prerendering never reads the clock during render. */
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   /* No newsletter backend yet: open a prefilled email instead of discarding the address. */
   const subscribe = (e) => {
@@ -106,7 +112,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-5 border-t border-border pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> 4Vision Technologies. All rights reserved.
+            © {year} 4Vision Technologies. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mr-20">
             <Link href="/Contact" className={linkClass}>Privacy Policy</Link>
