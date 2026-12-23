@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Loading from "./Loading";
 
 export default function LoadingProvider({ children }) {
@@ -13,11 +13,12 @@ export default function LoadingProvider({ children }) {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {loading && (
           <motion.div
             key="loader"
+            className="fixed inset-0 z-[90] bg-background"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -25,14 +26,8 @@ export default function LoadingProvider({ children }) {
           </motion.div>
         )}
       </AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: loading ? 0 : 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: loading ? 0 : 0.05 }}
-      >
-        {children}
-      </motion.div>
-    </>
+      {/* The page stays in the server HTML at full opacity, under the loader. */}
+      {children}
+    </MotionConfig>
   );
 }
-
