@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiGithub, FiInstagram, FiLinkedin } from "react-icons/fi";
 import { BRAND, NAV_LINKS } from "@/lib/data";
 
 const FOOTER_LINKS = [...NAV_LINKS, { name: "Contact Us", href: "/Contact" }];
 
 const SOCIALS = [
+  { name: "Instagram", href: BRAND.instagram, Icon: FiInstagram },
   { name: "LinkedIn", href: BRAND.linkedin, Icon: FiLinkedin },
   { name: "GitHub", href: BRAND.github, Icon: FiGithub },
 ];

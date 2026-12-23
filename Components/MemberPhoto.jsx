@@ -9,8 +9,15 @@ export default function MemberPhoto({
   initials,
   className = "h-28 w-28",
   rounded = "rounded-2xl",
+  imageClassName,
 }) {
   const [failed, setFailed] = useState(!src);
+  const zoomedCeo = src?.includes("ceo.jpeg");
+  const photoClass =
+    imageClassName ||
+    (zoomedCeo
+      ? "object-cover object-[center_12%] scale-[1.45] origin-top"
+      : "object-cover object-top");
 
   if (failed || !src) {
     return (
@@ -34,7 +41,7 @@ export default function MemberPhoto({
         src={src}
         alt={alt}
         fill
-        className="object-cover object-top"
+        className={photoClass}
         sizes="112px"
         unoptimized
         onError={() => setFailed(true)}
