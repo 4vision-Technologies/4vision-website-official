@@ -194,10 +194,17 @@ function Typewriter() {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     if (reducedMotion) {
       setText(WORDS[0]);
       return;
@@ -207,31 +214,43 @@ function Typewriter() {
     let timer;
 
     if (!deleting && text.length < word.length) {
-      timer = setTimeout(() => setText(word.slice(0, text.length + 1)), 72);
+      timer = setTimeout(() => {
+        setText(word.slice(0, text.length + 1));
+      }, 72);
     } else if (!deleting && text.length === word.length) {
-      timer = setTimeout(() => setDeleting(true), 2200);
+      timer = setTimeout(() => {
+        setDeleting(true);
+      }, 2200);
     } else if (deleting && text.length > 0) {
-      timer = setTimeout(() => setText(word.slice(0, text.length - 1)), 38);
+      timer = setTimeout(() => {
+        setText(word.slice(0, text.length - 1));
+      }, 38);
     } else {
       setDeleting(false);
       setIndex((i) => (i + 1) % WORDS.length);
     }
 
     return () => clearTimeout(timer);
-  }, [text, deleting, index, reducedMotion]);
+  }, [text, deleting, index, reducedMotion, mounted]);
 
   return (
     <span className="brand-text-gradient">
       {text}
-      {!reducedMotion && (
-        <motion.span
-          aria-hidden="true"
-          className="ml-1 inline-block h-[0.85em] w-[4px] rounded-sm align-middle"
-          style={{ background: "linear-gradient(180deg,#00C6FF,#2B59FF)" }}
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.55, repeat: Infinity, repeatType: "reverse" }}
-        />
-      )}
+      <motion.span
+        aria-hidden="true"
+        className="ml-1 inline-block h-[0.85em] w-[4px] rounded-sm align-middle"
+        style={{
+          background: "linear-gradient(180deg,#00C6FF,#2B59FF)",
+        }}
+        animate={{
+          opacity: mounted && !reducedMotion ? [1, 0] : 1,
+        }}
+        transition={{
+          duration: 0.55,
+          repeat: mounted && !reducedMotion ? Infinity : 0,
+          repeatType: "reverse",
+        }}
+      />
     </span>
   );
 }
