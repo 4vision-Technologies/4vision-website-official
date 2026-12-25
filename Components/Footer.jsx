@@ -78,7 +78,7 @@ export default function Footer() {
               aria-label="4Vision Technologies home"
             >
               <Image
-                src="/logo-icon.png"
+                src="/logo-icon.webp"
                 alt=""
                 width={40}
                 height={40}
