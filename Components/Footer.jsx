@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { FiGithub, FiInstagram, FiLinkedin } from "react-icons/fi";
 import { BRAND, NAV_LINKS } from "@/lib/data";
 
 const CURRENT_YEAR = 2026;
@@ -11,6 +11,7 @@ const CURRENT_YEAR = 2026;
 const FOOTER_LINKS = [...NAV_LINKS, { name: "Contact Us", href: "/Contact" }];
 
 const SOCIALS = [
+  { name: "Instagram", href: BRAND.instagram, Icon: FiInstagram },
   { name: "LinkedIn", href: BRAND.linkedin, Icon: FiLinkedin },
   { name: "GitHub", href: BRAND.github, Icon: FiGithub },
 ];
@@ -19,6 +20,12 @@ const linkClass = "text-muted transition-colors hover:text-primary";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [year, setYear] = useState(2026);
+
+  /* Computed after mount so prerendering never reads the clock during render. */
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   const subscribe = (e) => {
     e.preventDefault();
@@ -144,7 +151,8 @@ export default function Footer() {
 
         <div className="flex flex-col gap-5 border-t border-border pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {CURRENT_YEAR} 4Vision Technologies. All rights reserved.
+
+            © {year} 4Vision Technologies. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mr-20">

@@ -51,7 +51,7 @@ export default function AboutPage() {
                 name: "Muhammad Ayaz Aslam",
                 role: "CEO",
                 text: "Company vision, product direction, and leadership, aligning engineering and business around clear delivery.",
-                image: "/images/ayaz.jpeg",
+                image: "/images/ceo.jpeg",
               },
               {
                 name: "Mahtab Randhawa",
@@ -80,7 +80,11 @@ export default function AboutPage() {
                     alt={f.name}
                     fill
                     priority={i === 0}
-                    className="object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+                    className={
+                      f.image?.includes("ceo.jpeg")
+                        ? "object-cover object-[center_12%] scale-[1.45] origin-top"
+                        : "object-cover object-top"
+                    }
                     sizes="(min-width: 768px) 33vw, 384px"
                   />
                 </div>
