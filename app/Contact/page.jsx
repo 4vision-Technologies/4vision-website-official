@@ -1,157 +1,146 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { motion, MotionConfig } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+
 import { BRAND } from "@/lib/data";
 
+const FIELDS = [
+  { name: "name", label: "Full name", autoComplete: "name" },
+  { name: "company", label: "Company or project", autoComplete: "organization" },
+  { name: "email", label: "Email address", type: "email", autoComplete: "email" },
+  { name: "budget", label: "Budget range (optional)", optional: true },
+];
+
+const control =
+  "mt-2 w-full rounded-control border border-border-strong bg-background px-4 py-3 text-base text-foreground focus:border-primary";
+const button =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-6 py-3 text-sm font-semibold";
+
 export default function ContactPage() {
-  const [sent, setSent] = useState(false);
-  const wa = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
-    "Hi 4Vision, I’d like to discuss a project."
-  )}`;
+  const [status, setStatus] = useState("");
+
+  const channels = [
+    { label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phoneRaw}`, icon: FiPhone },
+    { label: "Email", value: BRAND.email, href: `mailto:${BRAND.email}`, icon: FiMail },
+    { label: "Office", value: BRAND.address, href: BRAND.mapsUrl, icon: FiMapPin, external: true },
+  ];
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const viaWhatsApp = event.nativeEvent.submitter?.value === "whatsapp";
+
+    const brief = [
+      `Name: ${data.get("name")}`,
+      `Company/Project: ${data.get("company")}`,
+      `Email: ${data.get("email")}`,
+      `Budget: ${data.get("budget") || "N/A"}`,
+      "",
+      data.get("message"),
+    ].join("\n");
+
+    if (viaWhatsApp) {
+      window.open(
+        `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(brief)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+      setStatus("Press Send in WhatsApp to deliver your brief.");
+    } else {
+      const subject = encodeURIComponent(`Project inquiry, ${data.get("name")}`);
+      window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${encodeURIComponent(brief)}`;
+      setStatus(`Press Send in your email app to deliver it. If nothing opened, write to ${BRAND.email}.`);
+    }
+  }
 
   return (
-    <main className="bg-white">
-      <section className="px-4 pb-10 pt-16 sm:px-6 md:pt-24 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-[#2B59FF]">
-            Contact
-          </p>
-          <h1 className="font-display mb-5 text-4xl font-bold text-[#0B132B] sm:text-5xl md:text-6xl">
-            Let’s talk about your next build
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-[#5A6478]">
-            Prefer WhatsApp for a quick intro, or send a short brief below. We
-            clarify need, budget, timeline, and decision-maker before estimating.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-5">
-          <motion.div
-            className="space-y-4 lg:col-span-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <a
-              href={`tel:${BRAND.phoneRaw}`}
-              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4"
-            >
-              <FiPhone className="text-[#2B59FF]" size={20} />
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-[#5A6478]">
-                  Phone
-                </div>
-                <div className="font-semibold text-[#0B132B]">{BRAND.phone}</div>
-              </div>
-            </a>
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4"
-            >
-              <FiMail className="text-[#2B59FF]" size={20} />
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-[#5A6478]">
-                  Email
-                </div>
-                <div className="font-semibold text-[#0B132B]">{BRAND.email}</div>
-              </div>
-            </a>
-            <a
-              href={BRAND.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F4F7FC] px-5 py-4 transition hover:border-[#2B59FF]"
-            >
-              <FiMapPin className="text-[#2B59FF]" size={20} />
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-[#5A6478]">
-                  Location
-                </div>
-                <div className="font-semibold text-[#0B132B]">{BRAND.address}</div>
-              </div>
-            </a>
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white transition hover:bg-[#1ebe57]"
-            >
-              <FaWhatsapp size={20} /> Chat on WhatsApp
-            </a>
-          </motion.div>
-
-          <motion.form
-            className="rounded-[2rem] border border-slate-200 bg-[#F4F7FC] p-6 sm:p-8 lg:col-span-3"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const fd = new FormData(e.currentTarget);
-              const name = fd.get("name");
-              const company = fd.get("company");
-              const email = fd.get("email");
-              const budget = fd.get("budget");
-              const message = fd.get("message");
-              const subject = encodeURIComponent(`Project inquiry, ${name}`);
-              const body = encodeURIComponent(
-                `Name: ${name}\nCompany/Project: ${company}\nEmail: ${email}\nBudget: ${budget || "N/A"}\n\n${message}`
-              );
-              window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-              setSent(true);
-            }}
-          >
-            <div className="mb-4 grid gap-4 sm:grid-cols-2">
-              <input
-                required
-                name="name"
-                placeholder="Full Name"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
-              />
-              <input
-                required
-                name="company"
-                placeholder="Company / Project"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
-              />
-            </div>
-            <input
-              type="email"
-              required
-              name="email"
-              placeholder="Email Address"
-              className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
-            />
-            <input
-              name="budget"
-              placeholder="Budget range (optional)"
-              className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
-            />
-            <textarea
-              required
-              name="message"
-              rows={6}
-              placeholder="What do you want to build?"
-              className="mb-5 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2B59FF]"
-            />
-            <button
-              type="submit"
-              className="btn-primary w-full rounded-full py-3.5 text-sm font-bold"
-            >
-              {sent ? "Message Sent (Demo)" : "Send Message"}
-            </button>
-            {sent && (
-              <p className="mt-3 text-center text-sm text-[#5A6478]">
-                Thanks, we&apos;ll reply at {BRAND.email} shortly.
+    <MotionConfig reducedMotion="user">
+      <main className="overflow-hidden bg-background">
+        <section aria-labelledby="contact-page-title" className="section-pad">
+          <div className="mx-auto grid max-w-site gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <span className="pill mb-6">Contact</span>
+              <motion.h1
+                id="contact-page-title"
+                className="text-display text-foreground"
+                initial={{ y: 24 }}
+                animate={{ y: 0 }}
+              >
+                Let’s talk about <span className="block text-primary">your next build.</span>
+              </motion.h1>
+              <p className="mt-6 max-w-prose-tight text-lead text-muted">
+                Send a short brief. We clarify need, budget, timeline, and
+                decision-maker before estimating.
               </p>
-            )}
-          </motion.form>
-        </div>
-      </section>
-    </main>
+
+              <ul className="mt-10 border-t border-border">
+                {channels.map(({ label, value, href, icon: Icon, external }) => (
+                  <li key={label} className="border-b border-border">
+                    <a
+                      href={href}
+                      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                      className="flex items-center gap-4 py-5 transition-colors hover:text-primary"
+                    >
+                      <Icon aria-hidden="true" size={20} className="shrink-0 text-primary" />
+                      <span className="min-w-0">
+                        <span className="block text-sm text-muted">{label}</span>
+                        <span className="block break-words font-semibold">{value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              aria-labelledby="brief-title"
+              className="surface self-start rounded-panel p-6 sm:p-10 lg:col-span-7"
+            >
+              <h2 id="brief-title" className="text-heading text-foreground">
+                Your project brief
+              </h2>
+
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                {FIELDS.map(({ name, label, type = "text", autoComplete, optional }) => (
+                  <label key={name} className="text-sm font-medium text-foreground">
+                    {label}
+                    <input
+                      name={name}
+                      type={type}
+                      autoComplete={autoComplete}
+                      required={!optional}
+                      className={control}
+                    />
+                  </label>
+                ))}
+                <label className="text-sm font-medium text-foreground sm:col-span-2">
+                  What do you want to build?
+                  <textarea name="message" rows={6} required className={`${control} resize-y`} />
+                </label>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <button type="submit" value="email" className={`${button} btn-primary`}>
+                  <FiMail aria-hidden="true" />
+                  Open in email
+                </button>
+                <button type="submit" value="whatsapp" className={`${button} btn-ghost`}>
+                  <FaWhatsapp aria-hidden="true" />
+                  Send on WhatsApp
+                </button>
+              </div>
+
+              <p role="status" className="mt-4 text-sm leading-6 text-muted">
+                {status}
+              </p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </MotionConfig>
   );
 }
