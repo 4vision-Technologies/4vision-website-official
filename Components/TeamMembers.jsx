@@ -144,7 +144,7 @@ export default function TeamMembers() {
           className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#2B59FF]/[0.035] blur-[100px]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="mb-10 grid gap-7 lg:mb-14 lg:grid-cols-12 lg:items-end lg:gap-12">
             <motion.div
               className="lg:col-span-7"

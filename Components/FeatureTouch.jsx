@@ -68,7 +68,7 @@ export default function FeatureTouch() {
       aria-labelledby="craft-title"
       className="section-pad overflow-hidden bg-surface"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
+      <div className="mx-auto grid w-full max-w-[95rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-8 xl:gap-10">
         {/* Left: Section introduction */}
         <motion.div
           variants={fadeUp}

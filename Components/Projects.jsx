@@ -216,7 +216,7 @@ export default function Projects() {
         aria-labelledby="projects-heading"
         className="ambient section-pad relative overflow-hidden bg-background"
       >
-        <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="mb-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <motion.div
               variants={fadeUp}

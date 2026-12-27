@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -8,25 +9,35 @@ export default function LoadingProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1100);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => {
+      setLoading(false);
+    }, 1100);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence>
+    <MotionConfig reducedMotion="never">
+      <AnimatePresence mode="wait">
         {loading && (
           <motion.div
             key="loader"
-            className="fixed inset-0 z-[90] bg-background"
+            className="fixed inset-0 z-[100]"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.45,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             <Loading />
           </motion.div>
         )}
       </AnimatePresence>
-      {/* The page stays in the server HTML at full opacity, under the loader. */}
+
       {children}
     </MotionConfig>
   );

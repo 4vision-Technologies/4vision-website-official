@@ -50,7 +50,7 @@ export default function ContactPage() {
       );
       setStatus("Press Send in WhatsApp to deliver your brief.");
     } else {
-      const subject = encodeURIComponent(`Project inquiry, ${data.get("name")}`);
+      const subject = encodeURIComponent(`Project inquiry from ${data.get("name")}`);
       window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${encodeURIComponent(brief)}`;
       setStatus(`Press Send in your email app to deliver it. If nothing opened, write to ${BRAND.email}.`);
     }
@@ -62,18 +62,19 @@ export default function ContactPage() {
         <section aria-labelledby="contact-page-title" className="section-pad">
           <div className="mx-auto grid max-w-site gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <span className="pill mb-6">Contact</span>
+              <span className="pill mb-6">Contact us</span>
               <motion.h1
                 id="contact-page-title"
                 className="text-display text-foreground"
                 initial={{ y: 24 }}
                 animate={{ y: 0 }}
               >
-                Let’s talk about <span className="block text-primary">your next build.</span>
+                Let’s discuss <span className="block text-primary">your project.</span>
               </motion.h1>
               <p className="mt-6 max-w-prose-tight text-lead text-muted">
-                Send a short brief. We clarify need, budget, timeline, and
-                decision-maker before estimating.
+                Tell us about your mobile app, web application, Shopify store or
+                marketing goals. We’ll confirm your needs, budget and timeline
+                before giving an estimate.
               </p>
 
               <ul className="mt-10 border-t border-border">
@@ -88,6 +89,7 @@ export default function ContactPage() {
                       <span className="min-w-0">
                         <span className="block text-sm text-muted">{label}</span>
                         <span className="block break-words font-semibold">{value}</span>
+                        {external && <span className="sr-only">(opens in a new tab)</span>}
                       </span>
                     </a>
                   </li>
@@ -118,7 +120,7 @@ export default function ContactPage() {
                   </label>
                 ))}
                 <label className="text-sm font-medium text-foreground sm:col-span-2">
-                  What do you want to build?
+                  Which service do you need, and what are your goals?
                   <textarea name="message" rows={6} required className={`${control} resize-y`} />
                 </label>
               </div>
@@ -126,7 +128,7 @@ export default function ContactPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button type="submit" value="email" className={`${button} btn-primary`}>
                   <FiMail aria-hidden="true" />
-                  Open in email
+                  Send by email
                 </button>
                 <button type="submit" value="whatsapp" className={`${button} btn-ghost`}>
                   <FaWhatsapp aria-hidden="true" />

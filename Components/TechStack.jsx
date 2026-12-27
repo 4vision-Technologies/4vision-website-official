@@ -149,7 +149,7 @@ export default function TechStack() {
           className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#2B59FF]/[0.045] blur-[110px]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
             {/* Left: Section introduction */}
             <motion.div

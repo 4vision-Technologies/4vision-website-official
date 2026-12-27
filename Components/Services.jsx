@@ -22,7 +22,7 @@ export default function Services() {
         aria-labelledby="services-title"
         className="section-pad overflow-hidden bg-background"
       >
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+        <div className="mx-auto grid w-full max-w-[95rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-8 xl:gap-10">
           {/* Left: Section introduction */}
           <motion.div
             variants={fadeUp}

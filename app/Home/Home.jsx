@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiGlobe, FiSmartphone, FiTrendingUp } from "react-icons/fi";
 
@@ -198,19 +198,12 @@ function Typewriter() {
   const [deleting, setDeleting] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const reducedMotion = useReducedMotion();
-
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
-
-    if (reducedMotion) {
-      setText(WORDS[0]);
-      return;
-    }
 
     const word = WORDS[index];
     let timer;
@@ -227,17 +220,18 @@ function Typewriter() {
       timer = setTimeout(() => {
         setText(word.slice(0, text.length - 1));
       }, 38);
-    } else {
+    } else if (deleting && text.length === 0) {
       setDeleting(false);
-      setIndex((i) => (i + 1) % WORDS.length);
+      setIndex((current) => (current + 1) % WORDS.length);
     }
 
     return () => clearTimeout(timer);
-  }, [text, deleting, index, reducedMotion, mounted]);
+  }, [text, deleting, index, mounted]);
 
   return (
     <span className="brand-text-gradient">
       {text}
+
       <motion.span
         aria-hidden="true"
         className="ml-1 inline-block h-[0.85em] w-[4px] rounded-sm align-middle"
@@ -245,11 +239,11 @@ function Typewriter() {
           background: "linear-gradient(180deg,#00C6FF,#2B59FF)",
         }}
         animate={{
-          opacity: mounted && !reducedMotion ? [1, 0] : 1,
+          opacity: mounted ? [1, 0] : 1,
         }}
         transition={{
           duration: 0.55,
-          repeat: mounted && !reducedMotion ? Infinity : 0,
+          repeat: mounted ? Infinity : 0,
           repeatType: "reverse",
         }}
       />
@@ -389,7 +383,7 @@ export default function Home() {
           <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <motion.div {...lift} className="flex">
               <Link
-                href="/Contact"
+                href="/contact"
                 className="btn-primary group inline-flex w-full min-h-13 items-center justify-center gap-3 rounded-control px-7 font-medium"
               >
                 Start Your Project
