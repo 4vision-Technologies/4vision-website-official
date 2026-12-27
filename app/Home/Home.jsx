@@ -404,7 +404,7 @@ export default function Home() {
                 href="/portfolio"
                 className="btn-ghost inline-flex w-full min-h-13 items-center justify-center rounded-control bg-background px-7 font-medium"
               >
-                View Our Portfolio
+                View Our Work
               </Link>
             </motion.div>
           </motion.div>

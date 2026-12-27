@@ -14,9 +14,9 @@ const FEATURES = [
   {
     number: "01",
     category: "STRATEGY & PLANNING",
-    title: "Clarity before execution.",
+    title: "Clear scope first.",
     description:
-      "We define your objectives, requirements, and expectations before development begins. Every engagement starts with a clear direction.",
+      "We define your goals, users and requirements before development starts, so your app, website or online store has a clear direction.",
     deliverables: [
       "Discovery and requirement analysis",
       "Defined scope and milestones",
@@ -25,10 +25,10 @@ const FEATURES = [
   },
   {
     number: "02",
-    category: "ENGINEERING & DEVELOPMENT",
+    category: "DESIGN & DEVELOPMENT",
     title: "Built with intention.",
     description:
-      "We turn agreed requirements into reliable digital products through focused development cycles and thoughtful engineering.",
+      "We turn agreed requirements into UI/UX designs and working software, from mobile apps and web applications to Shopify stores.",
     deliverables: [
       "Iterative development and demos",
       "Transparent progress updates",
@@ -37,10 +37,10 @@ const FEATURES = [
   },
   {
     number: "03",
-    category: "QUALITY & DELIVERY",
+    category: "TESTING & QUALITY",
     title: "Quality at every stage.",
     description:
-      "We review, refine, and validate throughout development, keeping quality and agreed requirements central to every release.",
+      "We review, test and refine throughout development, checking each release against the agreed requirements.",
     deliverables: [
       "Release quality checks",
       "Review and approval milestones",
@@ -50,9 +50,9 @@ const FEATURES = [
   {
     number: "04",
     category: "LAUNCH & SUPPORT",
-    title: "Beyond the launch.",
+    title: "Support beyond launch.",
     description:
-      "A product's journey continues after release. We provide assistance with deployment, fixes, and maintenance as your needs evolve.",
+      "We help with deployment, app store releases, fixes and maintenance as your product and business needs change.",
     deliverables: [
       "Release and deployment support",
       "Ongoing maintenance options",
@@ -69,7 +69,6 @@ export default function FeatureTouch() {
       className="section-pad overflow-hidden bg-surface"
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
-
         {/* Left: Section introduction */}
         <motion.div
           variants={fadeUp}
@@ -79,10 +78,7 @@ export default function FeatureTouch() {
           className="lg:sticky lg:top-28 lg:col-span-4 lg:pt-3"
         >
           <span className="pill mb-6 inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-growth"
-            />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-growth" />
             How we work
           </span>
 
@@ -90,16 +86,13 @@ export default function FeatureTouch() {
             id="craft-title"
             className="max-w-lg text-4xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]"
           >
-            A better process.
-            <span className="mt-1 block text-primary">
-              Better outcomes.
-            </span>
+            Our development
+            <span className="mt-1 block text-primary">process.</span>
           </h2>
 
           <p className="mt-6 max-w-md text-base leading-8 text-muted sm:text-lg">
-            Great software is not just about what gets built. It is about how
-            every decision, development stage, and delivery milestone comes
-            together.
+            Good software depends on how it is planned, built and delivered. We
+            keep every stage clear, from the first discussion to ongoing support.
           </p>
 
           {/* Process overview */}
@@ -113,7 +106,7 @@ export default function FeatureTouch() {
               <span className="text-primary">/</span>
               <span>Build</span>
               <span className="text-primary">/</span>
-              <span>Validate</span>
+              <span>Test</span>
               <span className="text-primary">/</span>
               <span>Support</span>
             </div>
@@ -123,8 +116,7 @@ export default function FeatureTouch() {
           <div className="mt-9 flex items-start gap-3">
             <span className="mt-0.5 h-8 w-1 shrink-0 bg-primary" />
             <p className="max-w-xs text-sm leading-6 text-muted">
-              A structured approach that keeps expectations clear and
-              progress visible from start to finish.
+              Clear expectations and visible progress from start to finish.
             </p>
           </div>
         </motion.div>
@@ -132,17 +124,7 @@ export default function FeatureTouch() {
         {/* Right: Four-card grid */}
         <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8 lg:gap-5">
           {FEATURES.map(
-            (
-              {
-                number,
-                category,
-                title,
-                description,
-                deliverables,
-                icon: Icon,
-              },
-              index
-            ) => (
+            ({ number, category, title, description, deliverables, icon: Icon }, index) => (
               <motion.article
                 key={number}
                 initial={{ opacity: 0, y: 22 }}
@@ -176,9 +158,7 @@ export default function FeatureTouch() {
                     {title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {description}
-                  </p>
+                  <p className="mt-3 text-sm leading-7 text-muted">{description}</p>
                 </div>
 
                 {/* Deliverables */}
@@ -195,11 +175,7 @@ export default function FeatureTouch() {
                         key={item}
                         className="flex items-start gap-2.5 text-xs leading-5 text-foreground sm:text-[13px]"
                       >
-                        <FaCheck
-                          aria-hidden="true"
-                          className="mt-1 shrink-0 text-growth"
-                          size={11}
-                        />
+                        <FaCheck aria-hidden="true" className="mt-1 shrink-0 text-growth" size={11} />
                         <span>{item}</span>
                       </li>
                     ))}

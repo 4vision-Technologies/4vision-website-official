@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { FaArrowRight, FaAppStoreIos, FaGooglePlay } from "react-icons/fa";
 
-import { PROJECTS, STATS } from "@/lib/data";
+import { PROJECTS, PROJECT_CATEGORIES, STATS } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 const FIGURES = [
@@ -15,6 +16,9 @@ const FIGURES = [
 
 const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 py-2.5 text-sm font-semibold";
+
+const inCategory = (id) =>
+  PROJECTS.filter((p) => id === "all" || (p.type ?? "mobile") === id);
 
 function StoreLink({ href, name, store, icon: Icon, className }) {
   if (!href) return null;
@@ -34,7 +38,6 @@ function StoreLink({ href, name, store, icon: Icon, className }) {
 }
 
 function CaseStudy({ project, index }) {
-  // Project colour comes from lib/data and is only used as a soft tint.
   const accent = project.color || "var(--primary)";
   const flip = index % 2 === 1;
 
@@ -51,13 +54,9 @@ function CaseStudy({ project, index }) {
         className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-panel border border-border bg-surface lg:col-span-6 ${
           flip ? "lg:order-2" : ""
         }`}
-        style={{
-          backgroundColor: `color-mix(in srgb, ${accent} 10%, var(--surface))`,
-        }}
+        style={{ backgroundColor: `color-mix(in srgb, ${accent} 10%, var(--surface))` }}
       >
-        <span aria-hidden="true" className="label-tech absolute left-5 top-5">
-          {project.id}
-        </span>
+        <span aria-hidden="true" className="label-tech absolute left-5 top-5">{project.id}</span>
         <div className="relative h-32 w-32 overflow-hidden rounded-[22%] bg-background shadow-[var(--shadow-lift)] sm:h-44 sm:w-44">
           <Image
             src={project.image}
@@ -72,12 +71,8 @@ function CaseStudy({ project, index }) {
 
       <div className="lg:col-span-6">
         <p className="text-sm font-medium text-primary">{project.category}</p>
-        <h2 id={`project-${project.id}`} className="mt-3 text-title text-foreground">
-          {project.name}
-        </h2>
-        <p className="mt-5 max-w-prose-tight leading-8 text-muted">
-          {project.description}
-        </p>
+        <h2 id={`project-${project.id}`} className="mt-3 text-title text-foreground">{project.name}</h2>
+        <p className="mt-5 max-w-prose-tight leading-8 text-muted">{project.description}</p>
 
         {project.result && (
           <p className="mt-6 max-w-prose-tight border-l-2 border-growth pl-4 font-semibold leading-7 text-foreground">
@@ -88,29 +83,15 @@ function CaseStudy({ project, index }) {
         {project.stack?.length > 0 && (
           <ul aria-label="Technology" className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
-              <li key={tech} className="pill">
-                {tech}
-              </li>
+              <li key={tech} className="pill">{tech}</li>
             ))}
           </ul>
         )}
 
         {(project.playStore || project.appStore) && (
           <div className="mt-8 flex flex-wrap gap-3">
-            <StoreLink
-              href={project.playStore}
-              name={project.name}
-              store="Google Play"
-              icon={FaGooglePlay}
-              className="btn-primary"
-            />
-            <StoreLink
-              href={project.appStore}
-              name={project.name}
-              store="App Store"
-              icon={FaAppStoreIos}
-              className="btn-ghost"
-            />
+            <StoreLink href={project.playStore} name={project.name} store="Google Play" icon={FaGooglePlay} className="btn-primary" />
+            <StoreLink href={project.appStore} name={project.name} store="App Store" icon={FaAppStoreIos} className="btn-ghost" />
           </div>
         )}
       </div>
@@ -119,6 +100,9 @@ function CaseStudy({ project, index }) {
 }
 
 export default function PortfolioPage() {
+  const [active, setActive] = useState("all");
+  const visible = inCategory(active);
+
   return (
     <MotionConfig reducedMotion="user">
       <main className="overflow-hidden bg-background">
@@ -127,11 +111,11 @@ export default function PortfolioPage() {
             <div className="lg:col-span-8">
               <span className="pill mb-6">Portfolio</span>
               <h1 id="portfolio-title" className="text-display text-foreground">
-                Live products on the stores
+                  Our work in app, web and Shopify development
               </h1>
               <p className="mt-6 max-w-prose-tight text-lead text-muted">
-                Real Flutter apps shipping on Google Play and the App Store:
-                health, family habits, real estate, mobility, and games.
+               Explore our mobile apps, web applications, Shopify stores and
+                UI/UX designs, each built around real users and business goals.
               </p>
             </div>
 
@@ -148,16 +132,42 @@ export default function PortfolioPage() {
 
         <div className="section-pad py-0">
           <div className="mx-auto max-w-site">
-            {PROJECTS.map((project, index) => (
-              <CaseStudy key={project.id} project={project} index={index} />
-            ))}
+            <div role="group" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
+              {PROJECT_CATEGORIES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={active === id}
+                  onClick={() => setActive(id)}
+                  className={`cursor-pointer rounded-control border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    active === id
+                      ? "border-primary bg-primary text-on-primary"
+                      : "border-border bg-surface text-foreground hover:border-primary/50"
+                  }`}
+                >
+                  {label} <span className="ml-1 font-mono text-xs opacity-70">{inCategory(id).length}</span>
+                </button>
+              ))}
+            </div>
+
+            <div key={active}>
+              {visible.length > 0 ? (
+                visible.map((project, index) => (
+                  <CaseStudy key={project.id} project={project} index={index} />
+                ))
+              ) : (
+                <p className="mb-12 rounded-panel border border-dashed border-border-strong p-10 text-center text-muted">
+                  Case studies for this category are coming soon.
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
         <section aria-labelledby="portfolio-cta" className="section-pad border-t border-border bg-surface">
           <div className="mx-auto flex max-w-site flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
             <h2 id="portfolio-cta" className="max-w-xl text-title text-foreground">
-              Have an app you want to ship?
+              Have a project in mind?
             </h2>
             <Link href="/Contact" className={`${button} btn-primary group`}>
               Discuss your project

@@ -352,7 +352,7 @@ export default function AboutPage() {
                 href="/portfolio"
                 className="btn-ghost inline-flex items-center justify-center rounded-control px-6 py-3.5 text-sm font-semibold"
               >
-                View our portfolio
+                View our work
               </Link>
             </div>
           </motion.div>

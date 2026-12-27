@@ -1,22 +1,14 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import {
-  FaArrowRight,
-  FaGooglePlay,
-  FaAppStoreIos,
-} from "react-icons/fa";
-import { PROJECTS, STATS } from "@/lib/data";
+import { FaArrowRight, FaGooglePlay, FaAppStoreIos } from "react-icons/fa";
+import { PROJECTS, PROJECT_CATEGORIES, STATS } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
-/* ---------------------------------------------
-   Animated statistics
---------------------------------------------- */
-
+/* Animated statistics */
 function Counter({ target, suffix = "" }) {
   const [value, setValue] = useState(0);
   const ref = useRef(null);
@@ -27,20 +19,14 @@ function Counter({ target, suffix = "" }) {
     if (!element) return;
 
     const numericTarget = Math.max(0, Number(target) || 0);
-
     let frameId;
     let observer;
 
     const startAnimation = () => {
       if (started.current) return;
-
       started.current = true;
 
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (prefersReducedMotion) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setValue(numericTarget);
         return;
       }
@@ -50,19 +36,9 @@ function Counter({ target, suffix = "" }) {
 
       const animate = (timestamp) => {
         if (!startTime) startTime = timestamp;
-
-        const progress = Math.min(
-          (timestamp - startTime) / duration,
-          1
-        );
-
-        const eased = 1 - Math.pow(1 - progress, 4);
-
-        setValue(Math.round(eased * numericTarget));
-
-        if (progress < 1) {
-          frameId = requestAnimationFrame(animate);
-        }
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        setValue(Math.round((1 - Math.pow(1 - progress, 4)) * numericTarget));
+        if (progress < 1) frameId = requestAnimationFrame(animate);
       };
 
       frameId = requestAnimationFrame(animate);
@@ -80,16 +56,12 @@ function Counter({ target, suffix = "" }) {
         },
         { threshold: 0.4 }
       );
-
       observer.observe(element);
     }
 
     return () => {
       observer?.disconnect();
-
-      if (frameId) {
-        cancelAnimationFrame(frameId);
-      }
+      if (frameId) cancelAnimationFrame(frameId);
     };
   }, [target]);
 
@@ -101,10 +73,7 @@ function Counter({ target, suffix = "" }) {
   );
 }
 
-/* ---------------------------------------------
-   App store links
---------------------------------------------- */
-
+/* App store links */
 function StoreLinks({ project }) {
   if (!project.playStore && !project.appStore) return null;
 
@@ -139,10 +108,7 @@ function StoreLinks({ project }) {
   );
 }
 
-/* ---------------------------------------------
-   Project card
---------------------------------------------- */
-
+/* Project card */
 function ProjectCard({ project, index }) {
   const accent = project.color || "#2B59FF";
 
@@ -151,23 +117,13 @@ function ProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.65,
-        delay: index * 0.08,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={{ duration: 0.65, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_20px_55px_rgba(11,19,43,0.09)]"
-      style={{
-        "--project-accent": accent,
-      }}
+      style={{ "--project-accent": accent }}
     >
-      {/* Project identity */}
-
       <div
         className="relative overflow-hidden border-b border-border px-6 py-7 sm:px-7"
-        style={{
-          background: `linear-gradient(145deg, ${accent}14 0%, transparent 85%)`,
-        }}
+        style={{ background: `linear-gradient(145deg, ${accent}14 0%, transparent 85%)` }}
       >
         <div
           aria-hidden="true"
@@ -176,40 +132,24 @@ function ProjectCard({ project, index }) {
         />
 
         <div className="relative flex items-center gap-4">
-          {/* App icon */}
-
           <div className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-[19px] bg-white shadow-lg ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-[1.04]">
             <Image
               src={project.image}
-              alt={`${project.name} application icon`}
+              alt={`${project.name} app icon`}
               fill
               sizes="68px"
               className="object-cover"
             />
           </div>
 
-          {/* Project information */}
-
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex items-center gap-2">
-              <span
-                className="font-mono text-[11px] font-semibold tracking-wider"
-                style={{ color: accent }}
-              >
+              <span className="font-mono text-[11px] font-semibold tracking-wider" style={{ color: accent }}>
                 {project.id}
               </span>
-
-              <span
-                aria-hidden="true"
-                className="h-1 w-1 rounded-full"
-                style={{ backgroundColor: accent }}
-              />
-
-              <span className="truncate text-[11px] font-medium text-muted">
-                {project.category}
-              </span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full" style={{ backgroundColor: accent }} />
+              <span className="truncate text-[11px] font-medium text-muted">{project.category}</span>
             </div>
-
             <h3 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-xl">
               {project.name}
             </h3>
@@ -219,49 +159,29 @@ function ProjectCard({ project, index }) {
             aria-hidden="true"
             className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted transition-all duration-300 group-hover:border-transparent group-hover:bg-[#2B59FF] group-hover:text-white sm:flex"
           >
-            <FaArrowRight
-              size={13}
-              className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
-            />
+            <FaArrowRight size={13} className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" />
           </div>
         </div>
       </div>
 
-      {/* Project details */}
-
       <div className="flex flex-1 flex-col px-6 pb-6 pt-6 sm:px-7 sm:pb-7">
-        <p className="text-sm leading-7 text-muted">
-          {project.description}
-        </p>
-
-        {/* Project outcome */}
+        <p className="text-sm leading-7 text-muted">{project.description}</p>
 
         {project.result && (
           <div className="mt-5 flex gap-3 border-l-2 border-[var(--project-accent)] py-1 pl-4">
-            <p className="text-sm font-semibold leading-6 text-foreground">
-              {project.result}
-            </p>
+            <p className="text-sm font-semibold leading-6 text-foreground">{project.result}</p>
           </div>
         )}
 
-        {/* Technology stack */}
-
         {project.stack?.length > 0 && (
           <div className="mt-6">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-              Technology
-            </p>
-
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Technology</p>
             <div className="flex flex-wrap gap-2">
               {project.stack.map((technology) => (
                 <span
                   key={technology}
                   className="rounded-md border px-2.5 py-1.5 text-[11px] font-medium"
-                  style={{
-                    color: accent,
-                    borderColor: `${accent}30`,
-                    backgroundColor: `${accent}0A`,
-                  }}
+                  style={{ color: accent, borderColor: `${accent}30`, backgroundColor: `${accent}0A` }}
                 >
                   {technology}
                 </span>
@@ -270,12 +190,8 @@ function ProjectCard({ project, index }) {
           </div>
         )}
 
-        {/* Store links */}
-
         <StoreLinks project={project} />
       </div>
-
-      {/* Bottom accent */}
 
       <div
         aria-hidden="true"
@@ -286,11 +202,13 @@ function ProjectCard({ project, index }) {
   );
 }
 
-/* ---------------------------------------------
-   Projects section
---------------------------------------------- */
-
+/* Projects section */
 export default function Projects() {
+  const [active, setActive] = useState("all");
+  const inCategory = (id) =>
+    PROJECTS.filter((p) => id === "all" || (p.type ?? "mobile") === id);
+  const visible = inCategory(active);
+
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -299,11 +217,7 @@ export default function Projects() {
         className="ambient section-pad relative overflow-hidden bg-background"
       >
         <div className="relative z-10 mx-auto max-w-7xl">
-
-          {/* Section heading */}
-
-          <div className="mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
-
+          <div className="mb-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -311,27 +225,20 @@ export default function Projects() {
               viewport={viewportOnce}
               className="max-w-2xl"
             >
-              <span className="pill mb-6 inline-flex">
-                Selected Work
-              </span>
-
+              <span className="pill mb-6 inline-flex">Selected Work</span>
               <h2
                 id="projects-heading"
                 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
               >
-                Products built
+                Selected work,
                 <br className="hidden sm:block" />
-                for the real world.
+                built for real users.
               </h2>
-
               <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-                A selection of digital products we've brought to life.
-                Built with thoughtful engineering, intuitive experiences,
-                and a focus on real-world performance.
+               Mobile apps, web applications, Shopify stores and UI/UX designs,
+               organised by category so you can find work like yours.
               </p>
             </motion.div>
-
-            {/* Statistics */}
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -340,69 +247,61 @@ export default function Projects() {
               transition={{ duration: 0.6 }}
               className="grid grid-cols-2 gap-7 border-t border-border pt-6 sm:gap-12 lg:min-w-[340px] lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
             >
-              <div>
-                <div className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                  <Counter target={STATS.liveApps} />
-                  <span className="ml-1 text-[#2B59FF]">+</span>
+              {[
+                [STATS.liveApps, "Live store apps"],
+                [STATS.projects, "Project deliveries"],
+              ].map(([target, label]) => (
+                <div key={label}>
+                  <div className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+                    <Counter target={target} />
+                    <span className="ml-1 text-[#2B59FF]">+</span>
+                  </div>
+                  <p className="mt-2 text-xs font-medium tracking-wide text-muted sm:text-sm">{label}</p>
                 </div>
-
-                <p className="mt-2 text-xs font-medium tracking-wide text-muted sm:text-sm">
-                  Live store apps
-                </p>
-              </div>
-
-              <div>
-                <div className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                  <Counter target={STATS.projects} />
-                  <span className="ml-1 text-[#2B59FF]">+</span>
-                </div>
-
-                <p className="mt-2 text-xs font-medium tracking-wide text-muted sm:text-sm">
-                  Project deliveries
-                </p>
-              </div>
+              ))}
             </motion.div>
           </div>
 
-          {/* Project grid */}
-
-          <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {PROJECTS.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-              />
+          <div role="group" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
+            {PROJECT_CATEGORIES.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active === id}
+                onClick={() => setActive(id)}
+                className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  active === id
+                    ? "border-primary bg-primary text-on-primary"
+                    : "border-border bg-surface text-foreground hover:border-primary/50"
+                }`}
+              >
+                {label} <span className="ml-1 font-mono text-xs opacity-70">{inCategory(id).length}</span>
+              </button>
             ))}
           </div>
 
-          {/* Portfolio CTA */}
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportOnce}
-            transition={{ duration: 0.5 }}
-            className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-border pt-8 sm:flex-row"
-          >
-            <p className="text-sm text-muted">
-              Interested in what else we've built?
+          {visible.length > 0 ? (
+            <div key={active} className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {visible.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-2xl border border-dashed border-border-strong p-10 text-center text-muted">
+              Case studies for this category are coming soon.
             </p>
+          )}
 
+          <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-border pt-8 sm:flex-row">
+            <p className="text-sm text-muted">Want to see more of our work?</p>
             <Link
               href="/portfolio"
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0B132B] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#2B59FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B59FF] focus-visible:ring-offset-2"
             >
-              Explore all projects
-
-              <FaArrowRight
-                size={13}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+             View all our work
+              <FaArrowRight size={13} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-          </motion.div>
-
+          </div>
         </div>
       </section>
     </MotionConfig>
