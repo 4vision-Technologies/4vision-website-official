@@ -4,12 +4,29 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { FaArrowRight, FaCheck } from "react-icons/fa";
-import { SiFlutter, SiNextdotjs, SiNodedotjs } from "react-icons/si";
-import { HiOutlineCube } from "react-icons/hi";
+import { SiFlutter, SiNextdotjs } from "react-icons/si";
+import {
+  HiOutlineChip,
+  HiOutlineCube,
+  HiOutlinePencilAlt,
+  HiOutlineSearch,
+  HiOutlineShoppingBag,
+  HiOutlineSparkles,
+  HiOutlineSpeakerphone,
+} from "react-icons/hi";
 
 import { DETAILED_SERVICES } from "@/lib/data";
 
-const ICONS = { SiFlutter, SiNextdotjs, SiNodedotjs, HiOutlineCube };
+const ICONS = {
+  "Mobile App Development": SiFlutter,
+  "Web App Development": SiNextdotjs,
+  "Figma UI/UX Design": HiOutlinePencilAlt,
+  "Digital Marketing": HiOutlineSpeakerphone,
+  "AI & Machine Learning": HiOutlineChip,
+  "Vibe Coding": HiOutlineSparkles,
+  "Shopify + Custom Coding": HiOutlineShoppingBag,
+  SEO: HiOutlineSearch,
+};
 const EASE = [0.22, 1, 0.36, 1];
 
 const toId = (title) =>
@@ -22,10 +39,13 @@ const SERVICES = DETAILED_SERVICES.map((service, i) => ({
 }));
 
 const BRIEF = [
-  { title: "Timeline", text: "When you want to start and when you need it live." },
+  { title: "Timeline", text: "When you want to start and when you need to launch." },
   { title: "Budget range", text: "An approximate range is enough to shape the scope." },
-  { title: "Decision-maker", text: "Who signs off on scope and deliverables." },
+  { title: "Decision-maker", text: "Who approves the scope and deliverables." },
 ];
+
+const NEW_BADGE =
+  "border border-current px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.13em]";
 
 export default function ServicesPage() {
   const [active, setActive] = useState(0);
@@ -48,14 +68,14 @@ export default function ServicesPage() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: EASE }}
               >
-                What we ship
-                <span className="block text-primary">for clients.</span>
+                Software development
+                <span className="block text-primary">and digital services.</span>
               </motion.h1>
             </div>
             <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
-              Start with what we can confidently deliver: Flutter apps, web
-              platforms, APIs, and custom systems, then expand with trusted
-              partners.
+              We build mobile apps, web applications and Shopify stores, design
+              interfaces in Figma, and support your growth with AI, SEO and
+              digital marketing.
             </p>
           </div>
         </section>
@@ -78,6 +98,7 @@ export default function ServicesPage() {
                     >
                       <span className="font-mono text-xs">{service.number}</span>
                       {service.title}
+                      {service.isNew && <span className={`${NEW_BADGE} ml-auto`}>New</span>}
                     </a>
                   </li>
                 ))}
@@ -86,7 +107,7 @@ export default function ServicesPage() {
 
             <div className="lg:col-span-8">
               {SERVICES.map((service, i) => {
-                const Icon = ICONS[service.icon];
+                const Icon = ICONS[service.title] ?? HiOutlineCube;
                 return (
                   <motion.section
                     key={service.anchor}
@@ -100,10 +121,15 @@ export default function ServicesPage() {
                       <span aria-hidden="true" className="font-mono text-4xl font-medium text-muted sm:text-5xl">
                         {service.number}
                       </span>
-                      {Icon && <Icon aria-hidden="true" size={32} className="text-primary" />}
+                      <Icon aria-hidden="true" size={32} className="text-primary" />
                     </div>
                     <h2 id={`${service.anchor}-title`} className="mt-8 text-title text-foreground">
                       {service.title}
+                      {service.isNew && (
+                        <span className={`${NEW_BADGE} ml-3 inline-block align-middle text-growth`}>
+                          New
+                        </span>
+                      )}
                     </h2>
                     <ul className="mt-8 grid gap-px overflow-hidden rounded-panel border border-border bg-border sm:grid-cols-2">
                       {service.points.map((point) => (
@@ -128,17 +154,18 @@ export default function ServicesPage() {
           <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <h2 id="proposal-title" className="text-title text-foreground">
-                Need a scoped proposal?
+                Request a project proposal
               </h2>
               <p className="mt-5 max-w-prose-tight leading-7 text-muted">
-                Share the details below. We respond with clarifying questions and
-                a written outline of deliverables.
+                Tell us about your project and include these details. We will
+                reply with clarifying questions and a written outline of
+                deliverables.
               </p>
               <Link
                 href="/Contact"
                 className="btn-primary group mt-8 inline-flex items-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold"
               >
-                Contact us
+                Discuss your project
                 <FaArrowRight aria-hidden="true" size={12} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
