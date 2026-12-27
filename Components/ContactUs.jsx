@@ -8,12 +8,14 @@ import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import { BRAND } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
+const WHATSAPP_MESSAGE = "Hi 4Vision Technologies, I’d like to discuss a project.";
+
 export default function ContactUs() {
   const channels = [
     {
       label: "WhatsApp",
-      value: "Start a chat",
-      href: `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent("Hi 4Vision, I’d like to discuss a project.")}`,
+      value: "Chat with our team",
+      href: `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
       icon: FaWhatsapp,
       external: true,
     },
@@ -35,17 +37,19 @@ export default function ContactUs() {
           <div className="lg:col-span-5">
             <span className="pill mb-6">Contact us</span>
             <h2 id="contact-title" className="text-title text-foreground">
-              Let’s talk about
-              <span className="block text-primary">your next build.</span>
+              Let’s discuss
+              <span className="block text-primary">your next project.</span>
             </h2>
             <p className="mt-6 max-w-prose-tight leading-8 text-muted">
-              We clarify need, budget, timeline, and decision-maker before estimating.
+              Planning a mobile app, web application or Shopify store, or need
+              help with SEO and digital marketing? Tell us your goals, budget and
+              timeline, and we’ll take it from there.
             </p>
             <Link
               href="/Contact"
               className="btn-primary group mt-8 inline-flex items-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold"
             >
-              Send a project brief
+              Send your project brief
               <FaArrowRight aria-hidden="true" size={12} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -62,6 +66,7 @@ export default function ContactUs() {
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm text-muted">{label}</span>
                     <span className="mt-1 block break-words font-semibold text-foreground">{value}</span>
+                    {external && <span className="sr-only">(opens in a new tab)</span>}
                   </span>
                   <FaArrowRight
                     aria-hidden="true"

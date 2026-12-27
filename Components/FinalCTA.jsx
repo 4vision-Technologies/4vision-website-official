@@ -10,6 +10,8 @@ import { fadeUp, viewportOnce } from "@/lib/motion";
 const button =
   "inline-flex min-h-12 items-center justify-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold transition-colors focus-visible:outline-on-primary";
 
+const WHATSAPP_MESSAGE = "Hi 4Vision Technologies, I’d like to start a project.";
+
 export default function FinalCTA() {
   return (
     <MotionConfig reducedMotion="user">
@@ -28,29 +30,33 @@ export default function FinalCTA() {
             </h2>
 
             <p className="max-w-prose-tight text-lead lg:col-span-5">
-              From the first conversation to the final release, we help turn
-              ambitious ideas into reliable digital products.
+              From mobile apps and web applications to Shopify stores and SEO,
+              we help turn your idea into a product and grow it online.
             </p>
           </div>
 
           <div className="mt-12 flex flex-col gap-6 border-t border-current/25 pt-8 md:flex-row md:items-center md:justify-between">
             <p className="text-sm font-medium">
-              Based in {BRAND.city}, working worldwide
+              Based in {BRAND.city}, working with clients worldwide
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/Contact" className={`${button} group bg-on-primary text-primary hover:bg-background hover:text-foreground`}>
-                Start a project
+              <Link
+                href="/Contact"
+                className={`${button} group bg-on-primary text-primary hover:bg-background hover:text-foreground`}
+              >
+                Start your project
                 <FaArrowRight aria-hidden="true" size={12} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <a
-                href={`https://wa.me/${BRAND.whatsapp}`}
+                href={`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${button} border border-current/40 hover:border-current`}
               >
                 <FaWhatsapp aria-hidden="true" size={16} />
                 Chat on WhatsApp
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </div>
           </div>
