@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiGlobe, FiServer, FiSmartphone } from "react-icons/fi";
+import { FiArrowUpRight, FiGlobe, FiSmartphone, FiTrendingUp } from "react-icons/fi";
 
 import AboutUs from "@/Components/AboutUs";
 import FeatureTouch from "@/Components/FeatureTouch";
@@ -17,6 +17,8 @@ import FinalCTA from "@/Components/FinalCTA";
 
 import { SERVICES_MARQUEE } from "@/lib/data";
 import { useIsDark } from "@/lib/useIsDark";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 /* =========================================
    ORIGINAL VANTA NETWORK ANIMATION
@@ -188,7 +190,7 @@ function FallingLines() {
    TYPEWRITER (original)
 ========================================= */
 
-const WORDS = ["Digital Products", "Flutter Apps", "Web Platforms", "Reliable APIs"];
+const WORDS = ["Mobile Apps", "Web Apps", "Shopify Stores", "AI Solutions", "Digital Products"];
 
 function Typewriter() {
   const [index, setIndex] = useState(0);
@@ -295,9 +297,9 @@ function MarqueeStrip() {
 ========================================= */
 
 const EXPERTISE = [
-  { name: "Web Engineering", Icon: FiGlobe },
-  { name: "Mobile Development", Icon: FiSmartphone },
-  { name: "Backend Systems", Icon: FiServer },
+  { name: "Web App Development", Icon: FiGlobe },
+  { name: "Mobile App Development", Icon: FiSmartphone },
+  { name: "AI, SEO & Marketing", Icon: FiTrendingUp },
 ];
 
 /* Same values as your motion variants file. Reduced motion is handled by MotionConfig. */
@@ -338,6 +340,8 @@ export default function Home() {
 
   return (
     <>
+      {SITE_URL && <link rel="canonical" href={SITE_URL} />}
+
       <section
         id="home"
         className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-background lg:min-h-[calc(100svh-4.5rem)]"
@@ -371,15 +375,15 @@ export default function Home() {
               <span aria-hidden="true">
                 <Typewriter />
               </span>
-              <span className="sr-only">{WORDS[0]}</span>
+              <span className="sr-only">Mobile Apps, Web Apps and Shopify Stores </span>
             </span>
             <span className="block max-w-[15ch]">That Move Business Forward.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-8 max-w-prose-tight text-lead text-muted">
-            We partner with ambitious businesses to design and engineer modern web
-            platforms, mobile applications, and reliable backend systems built for
-            real-world growth.
+            We design and develop mobile apps, web applications and Shopify
+            stores, and help your business grow with AI, SEO and digital
+            marketing.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -388,7 +392,7 @@ export default function Home() {
                 href="/Contact"
                 className="btn-primary group inline-flex w-full min-h-13 items-center justify-center gap-3 rounded-control px-7 font-medium"
               >
-                Start a Project
+                Start Your Project
                 <FiArrowUpRight
                   aria-hidden="true"
                   className="transition-transform duration-300 ease-brand group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -400,7 +404,7 @@ export default function Home() {
                 href="/portfolio"
                 className="btn-ghost inline-flex w-full min-h-13 items-center justify-center rounded-control bg-background px-7 font-medium"
               >
-                Explore Our Work
+                View Our Portfolio
               </Link>
             </motion.div>
           </motion.div>
