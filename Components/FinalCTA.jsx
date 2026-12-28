@@ -42,7 +42,7 @@ export default function FinalCTA() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/Contact"
+                href="/contact"
                 className={`${button} group bg-on-primary text-primary hover:bg-background hover:text-foreground`}
               >
                 Start your project

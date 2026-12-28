@@ -59,7 +59,7 @@ export default function ContactUs() {
     </p>
 
     <Link
-      href="/Contact"
+      href="/contact"
       className="btn-primary group mt-8 inline-flex items-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold"
     >
       Send your project brief

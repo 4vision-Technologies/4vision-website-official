@@ -355,7 +355,7 @@ export default function AboutPage() {
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/Contact"
+                href="/contact"
                 className="btn-primary group inline-flex items-center justify-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold"
               >
                 Discuss your project
