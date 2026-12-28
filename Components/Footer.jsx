@@ -156,11 +156,11 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mr-20">
-            <Link href="/contact" className={linkClass}>
+            <Link href="/privacy-policy" className={linkClass}>
               Privacy Policy
             </Link>
 
-            <Link href="/contact" className={linkClass}>
+            <Link href="/terms" className={linkClass}>
               Terms & Conditions
             </Link>
 
