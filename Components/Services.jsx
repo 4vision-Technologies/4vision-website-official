@@ -24,52 +24,63 @@ export default function Services() {
       >
         <div className="mx-auto grid w-full max-w-[95rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-8 xl:gap-10">
           {/* Left: Section introduction */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="lg:col-span-4 lg:pt-3"
-          >
-            <span className="pill mb-6 inline-flex items-center gap-2">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-growth" />
-              Our services
-            </span>
+         
 
-            <h2
-              id="services-title"
-              className="max-w-lg text-4xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]"
-            >
-              Digital services that
-              <span className="block text-primary">move business forward.</span>
-            </h2>
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="show"
+  viewport={viewportOnce}
+  className="lg:col-span-4 lg:pt-3"
+>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Our Services
+  </p>
 
-            <p className="mt-6 max-w-md text-base leading-8 text-muted sm:text-lg">
-              Mobile and web app development, UI/UX design, AI, Shopify, SEO and
-              digital marketing, from first idea to online growth.
-            </p>
+  <h2
+    id="services-title"
+    className="max-w-lg text-4xl font-bold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.35rem]"
+  >
+    Digital services
+    <br />
+    that move
+    <br />
+    <span className="text-primary">business forward.</span>
+  </h2>
 
-            <div className="mt-9 border-t border-border pt-6">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                What we bring together
-              </p>
+  <p className="mt-6 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
+    Mobile and web application development, UI/UX design, AI solutions,
+    Shopify, SEO and digital marketing — bringing ideas together
+    through thoughtful design and engineering.
+  </p>
 
-              <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-medium text-foreground">
-                <span>Strategy</span>
-                <span className="text-primary">/</span>
-                <span>Design</span>
-                <span className="text-primary">/</span>
-                <span>Engineering</span>
-                <span className="text-primary">/</span>
-                <span>Growth</span>
-              </div>
-            </div>
+  <div className="mt-9 border-t border-border pt-6">
+    <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+      WHAT WE BRING TOGETHER
+    </p>
 
-            <p className="mt-8 max-w-xs text-sm leading-6 text-muted">
-              Explore our services and find the right expertise for your next
-              project.
-            </p>
-          </motion.div>
+    <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-medium text-foreground">
+      <span>Strategy</span>
+      <span className="text-primary">/</span>
+      <span>Design</span>
+      <span className="text-primary">/</span>
+      <span>Engineering</span>
+      <span className="text-primary">/</span>
+      <span>Growth</span>
+    </div>
+  </div>
+
+  <p className="mt-8 max-w-xs text-sm leading-6 text-muted">
+    Explore our services to discover the expertise behind your next
+    digital product.
+  </p>
+</motion.div>
+
+
 
           {/* Right: Interactive services */}
           <div className="min-w-0 lg:col-span-8">

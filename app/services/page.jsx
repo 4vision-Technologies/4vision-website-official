@@ -57,21 +57,22 @@ export default function ServicesPage() {
         <section aria-labelledby="services-page-title" className="section-pad">
           <div className="mx-auto grid max-w-site gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-7">
-              <span className="pill mb-6">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-growth" />
-                Services
-              </span>
-              <motion.h1
-                id="services-page-title"
-                className="text-display text-foreground"
-                initial={{ y: 24 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: EASE }}
-              >
-                Software development
-                <span className="block text-primary">and digital services.</span>
-              </motion.h1>
-            </div>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+    Our Services
+  </p>
+
+  <motion.h1
+    id="services-page-title"
+    className="text-display text-foreground tracking-[-0.035em]"
+    initial={{ y: 24 }}
+    animate={{ y: 0 }}
+    transition={{ duration: 0.7, ease: EASE }}
+  >
+    Software development
+    <span className="block text-primary">and digital services.</span>
+  </motion.h1>
+</div>
             <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
               We build mobile apps, web applications and Shopify stores, design
               interfaces in Figma, and support your growth with AI, SEO and

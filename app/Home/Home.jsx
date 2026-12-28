@@ -352,13 +352,18 @@ export default function Home() {
           animate="show"
           className="relative z-10 mx-auto flex w-full max-w-site flex-1 flex-col justify-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
         >
-          <motion.p variants={fadeUp} className="label-tech mb-6 flex items-center gap-3">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inset-0 animate-ping rounded-full bg-growth opacity-50" />
-              <span className="relative h-2 w-2 rounded-full bg-growth" />
-            </span>
-            4Vision Technologies
-          </motion.p>
+          
+<motion.p
+  variants={fadeUp}
+  className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary"
+>
+  <span
+    aria-hidden="true"
+    className="h-px w-5 bg-primary/70"
+  />
+  4Vision Technologies
+</motion.p>
+
 
           <motion.h1
             variants={fadeUp}

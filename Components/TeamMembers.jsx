@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 
 import { TEAM, TEAM_PLACEHOLDERS } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
@@ -58,7 +59,9 @@ function MemberCard({ member, duplicate = false, reducedMotion }) {
       </div>
 
       <div className="flex flex-1 flex-col">
-        <h3 className="font-display text-xl font-bold tracking-tight text-foreground">{title}</h3>
+        <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+          {title}
+        </h3>
         <p className="mt-2 text-sm font-semibold text-[#2B59FF]">{subtitle}</p>
         <div className="my-5 h-px w-full bg-border" />
         <p className="text-sm leading-7 text-muted">{member.focus}</p>
@@ -79,52 +82,104 @@ function MemberCard({ member, duplicate = false, reducedMotion }) {
 
 /* Team carousel */
 function TeamCarousel({ reducedMotion }) {
-  const autoScrollPlugin = useMemo(
-    () =>
+  const plugins = useMemo(
+    () => [
       AutoScroll({
-        playOnInit: !reducedMotion,
-        speed: 0.55,
-        stopOnInteraction: true,
+         playOnInit: !reducedMotion,
+         speed: 0.5,
+        stopOnInteraction: false,
         stopOnMouseEnter: true,
         stopOnFocusIn: true,
       }),
+      WheelGesturesPlugin(),
+    ],
     [reducedMotion]
   );
 
-  const [emblaRef] = useEmblaCarousel(
-    { loop: true, dragFree: true, align: "start", containScroll: false },
-    [autoScrollPlugin]
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, dragFree: true, align: "start" },
+    plugins
   );
 
+  const resumeAfterArrow = useRef(false);
+
+  // Arrow wali movement khatam ho to auto-scroll dobara chalao
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const resume = () => {
+      if (!resumeAfterArrow.current) return;
+      resumeAfterArrow.current = false;
+      if (!reducedMotion) emblaApi.plugins().autoScroll?.play();
+    };
+
+    emblaApi.on("settle", resume);
+    return () => {
+      emblaApi.off("settle", resume);
+    };
+  }, [emblaApi, reducedMotion]);
+
+  const scroll = (direction) => {
+    if (!emblaApi) return;
+    resumeAfterArrow.current = true;
+    emblaApi.plugins().autoScroll?.stop();
+    if (direction === "prev") emblaApi.scrollPrev();
+    else emblaApi.scrollNext();
+  };
+
   return (
-    <div className="relative">
-      <div
-        ref={emblaRef}
-        role="group"
-        className="overflow-hidden"
-        aria-label="Our team members and roles"
-      >
-        <div className="flex items-stretch py-5">
-          {[...MEMBERS, ...MEMBERS].map((member, index) => (
-            <div key={`${member.role}-${index}`} className="flex shrink-0 px-2.5">
-              <MemberCard
-                member={member}
-                duplicate={index >= MEMBERS.length}
-                reducedMotion={reducedMotion}
-              />
-            </div>
-          ))}
+    <div>
+      <div className="relative">
+        <div
+          ref={emblaRef}
+          role="group"
+          aria-label="Our team members and roles"
+          className="cursor-grab select-none overflow-hidden active:cursor-grabbing"
+        >
+          <div className="flex items-stretch py-5">
+            {[...MEMBERS, ...MEMBERS].map((member, index) => (
+              <div
+                key={`${member.role}-${index}`}
+                className="flex shrink-0 px-2.5"
+              >
+                <MemberCard
+                  member={member}
+                  duplicate={index >= MEMBERS.length}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
+            ))}
+          </div>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent sm:w-14"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent sm:w-14"
+        />
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent sm:w-14"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent sm:w-14"
-      />
+      {/* Desktop arrows */}
+      <div className="mt-4 hidden justify-end gap-3 lg:flex">
+        {["prev", "next"].map((direction) => (
+          <button
+            key={direction}
+            type="button"
+            onClick={() => scroll(direction)}
+            aria-label={
+              direction === "prev"
+                ? "Previous team members"
+                : "Next team members"
+            }
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-[#2B59FF] hover:bg-[#2B59FF] hover:text-white"
+          >
+            {direction === "prev" ? "←" : "→"}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -153,15 +208,18 @@ export default function TeamMembers() {
               whileInView="show"
               viewport={viewportOnce}
             >
-              <span className="pill mb-6 inline-flex">Our team</span>
+              <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+                <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+                Our Team
+              </p>
 
               <h2
                 id="team-heading"
-                className="font-display max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+                className="font-display max-w-2xl text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-6xl"
               >
                 The team behind
                 <br className="hidden sm:block" />
-                your <span className="text-[#2B59FF]">digital product.</span>
+                <span className="block text-primary">your digital product.</span>
               </h2>
             </motion.div>
 
@@ -198,7 +256,9 @@ export default function TeamMembers() {
               <span className="font-mono text-xs font-semibold text-foreground">
                 {String(TEAM.length).padStart(2, "0")}
               </span>
-              <span className="text-xs font-medium text-muted">Team members</span>
+              <span className="text-xs font-medium text-muted">
+                Team members
+              </span>
             </div>
           </div>
         </div>

@@ -152,42 +152,52 @@ export default function TechStack() {
         <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
             {/* Left: Section introduction */}
-            <motion.div
-              className="lg:col-span-5"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="pill mb-6 inline-flex">Technology stack</span>
+           
+<motion.div
+  className="lg:col-span-5"
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.25 }}
+  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Technology Stack
+  </p>
 
-              <h2
-                id="technology-heading"
-                className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
-              >
-                Technologies
-                <br />
-                <span className="text-[#2B59FF]">we build with.</span>
-              </h2>
+  <h2
+    id="technology-heading"
+    className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-[3.5rem]"
+  >
+    Technologies
+    <br />
+    <span className="block text-primary">
+      we build with.
+    </span>
+  </h2>
 
-              <p className="mt-6 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
-                We use Flutter, React, Next.js, Node.js and Shopify to build
-                mobile apps, web applications and online stores that are
-                reliable and ready to grow.
-              </p>
+  <p className="mt-6 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
+    We work with Flutter, React, Next.js, Node.js and Shopify to
+    develop mobile applications, web platforms and digital commerce
+    experiences built for reliability and long-term growth.
+  </p>
 
-              <div className="mt-9 grid max-w-sm grid-cols-2 gap-8 border-t border-border pt-7">
-                <TechStat value={STATS.technologies} label="Technologies" />
-                <TechStat value={STATS.experience} label="Years of experience" />
-              </div>
+  <div className="mt-9 grid max-w-sm grid-cols-2 gap-8 border-t border-border pt-7">
+    <TechStat value={STATS.technologies} label="Technologies" />
+    <TechStat value={STATS.experience} label="Years of experience" />
+  </div>
 
-              <div className="mt-8 flex items-center gap-3">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#2B59FF]" />
-                <p className="text-xs font-medium tracking-wide text-muted sm:text-sm">
-                  Technology chosen around your product goals.
-                </p>
-              </div>
-            </motion.div>
+  <div className="mt-8 border-l-2 border-primary/50 pl-4">
+    <p className="max-w-md text-sm leading-6 text-muted">
+      Every technology is selected based on the product's requirements,
+      performance needs and long-term objectives.
+    </p>
+  </div>
+</motion.div>
+
 
             {/* Right: Technology showcase */}
             <motion.div

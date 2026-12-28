@@ -58,7 +58,7 @@ const FACTS = [
 // The first three entries of TEAM are the leaders shown above.
 const CORE_TEAM = [...TEAM.slice(3), ...TEAM_PLACEHOLDERS];
 
-const PER_ROW = 4;
+const PER_ROW = 5;
 const TEAM_ROWS = Array.from(
   { length: Math.ceil(CORE_TEAM.length / PER_ROW) },
   (_, r) => CORE_TEAM.slice(r * PER_ROW, (r + 1) * PER_ROW)
@@ -173,15 +173,24 @@ function CoreTeam() {
   return (
     <section aria-labelledby="team-title" className="section-pad">
       <div className={inner}>
-        <p className="label-tech mb-4">Our people</p>
-        <h2 id="team-title" className="text-title">Core team</h2>
-        <p className="mt-4 max-w-prose-tight leading-7 text-muted">
-          The roles behind our design, development and growth work.
-        </p>
+       
+<p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+  Our People
+</p>
+
+<h2 id="team-title" className="text-title text-foreground tracking-[-0.035em]">
+  Core <span className="text-primary">team</span>
+</h2>
+
+<p className="mt-4 max-w-prose-tight text-sm leading-7 text-muted sm:text-base sm:leading-8">
+  The people behind our design, development and growth work.
+</p>
+
 
         <div className="mt-10 flex flex-col gap-3">
           {TEAM_ROWS.map((row, r) => (
-            <div key={r} className="flex flex-col gap-3 md:h-[400px] md:flex-row">
+            <div key={r} className="flex flex-col gap-3 md:h-100 md:flex-row">
               {row.map((member, i) => {
                 const index = r * PER_ROW + i;
                 return (
@@ -209,28 +218,32 @@ export default function AboutPage() {
         {/* Introduction */}
         <section aria-labelledby="about-title" className="section-pad">
           <div className={inner}>
-            <p className="label-tech mb-6 flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-primary" />
-              About 4Vision Technologies
-            </p>
+            
+<p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+  About 4Vision Technologies
+</p>
 
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-              <motion.h1
-                id="about-title"
-                className="text-display text-foreground lg:col-span-7"
-                initial={{ y: 24 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
-                A software house building for the world.
-              </motion.h1>
+<div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+  <motion.h1
+    id="about-title"
+    className="text-display text-foreground lg:col-span-7"
+    initial={{ y: 24 }}
+    animate={{ y: 0 }}
+    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+  >
+    A software house
+    <br />
+    <span className="text-primary">building for the world.</span>
+  </motion.h1>
 
-              <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
-                From Bahawalpur, we design and develop mobile apps, web
-                applications and online stores for local and international
-                clients.
-              </p>
-            </div>
+  <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
+    From Bahawalpur, we design and develop mobile apps, web
+    applications and online stores for local and international
+    clients.
+  </p>
+</div>
+
 
             <dl className="mt-14 grid border-y border-border sm:grid-cols-[1fr_1fr_2fr]">
               {FACTS.map(({ label, value }) => (

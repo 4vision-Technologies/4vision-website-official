@@ -218,27 +218,40 @@ export default function Projects() {
       >
         <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="mb-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              className="max-w-2xl"
-            >
-              <span className="pill mb-6 inline-flex">Selected Work</span>
-              <h2
-                id="projects-heading"
-                className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-              >
-                Selected work,
-                <br className="hidden sm:block" />
-                built for real users.
-              </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
-               Mobile apps, web applications, Shopify stores and UI/UX designs,
-               organised by category so you can find work like yours.
-              </p>
-            </motion.div>
+            
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="show"
+  viewport={viewportOnce}
+  className="max-w-2xl"
+>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Selected Work
+  </p>
+
+  <h2
+    id="projects-heading"
+    className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-6xl"
+  >
+    Selected work,
+    <br className="hidden sm:block" />
+    <span className="block text-primary">
+        built for real users.
+    </span>
+  </h2>
+
+  <p className="mt-6 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
+    Mobile applications, web platforms, Shopify storefronts and UI/UX
+    experiences, showcasing our approach to building practical digital
+    products.
+  </p>
+</motion.div>
+
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}

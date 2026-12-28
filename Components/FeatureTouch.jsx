@@ -77,10 +77,15 @@ export default function FeatureTouch() {
           viewport={viewportOnce}
           className="lg:sticky lg:top-28 lg:col-span-4 lg:pt-3"
         >
-          <span className="pill mb-6 inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-growth" />
-            How we work
-          </span>
+          
+<span className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span
+    aria-hidden="true"
+    className="h-px w-5 bg-primary/70"
+  />
+  How We Work
+</span>
+
 
           <h2
             id="craft-title"

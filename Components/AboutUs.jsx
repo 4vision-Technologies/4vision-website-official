@@ -64,16 +64,27 @@ export default function AboutUs() {
           viewport={viewportOnce}
           className="grid gap-8 lg:grid-cols-12 lg:gap-16"
         >
-          <motion.div variants={fadeUp} className="lg:col-span-5">
-            <p className="label-tech mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-primary" aria-hidden="true" />
-              Who We Are
-            </p>
+         
+<motion.div variants={fadeUp} className="lg:col-span-5">
+  <p className="mb-6 flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      className="h-px w-5 bg-primary/70"
+      aria-hidden="true"
+    />
+    Who We Are
+  </p>
 
-            <h2 id="about-heading" className="text-title text-foreground text-balance">
-              A software house in Bahawalpur
-            </h2>
-          </motion.div>
+  <h2
+    id="about-heading"
+    className="text-title text-foreground text-balance leading-[1.12] tracking-[-0.035em]"
+  >
+    A software house
+    <span className="block text-primary">
+      in Bahawalpur
+    </span>
+  </h2>
+</motion.div>
+
 
           <motion.div variants={fadeUp} className="lg:col-span-7 lg:pt-10">
             <p className="text-lead font-medium leading-relaxed text-foreground text-balance">

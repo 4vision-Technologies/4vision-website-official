@@ -33,61 +33,77 @@ export default function Testimonials() {
        <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             {/* Left content */}
-            <motion.div
-              className="lg:col-span-5"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="pill mb-6 inline-flex">Client testimonials</span>
+           
+<motion.div
+  className="lg:col-span-5"
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.25 }}
+  transition={{ duration: 0.7, ease: [0.22, 1, 0, 1] }}
+>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Client Testimonials
+  </p>
 
-              <h2
-                id="testimonials-heading"
-                className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-              >
-                What our
-                <br />
-                <span className="text-[#2B59FF]">clients say.</span>
-              </h2>
+  <h2
+    id="testimonials-heading"
+    className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-6xl"
+  >
+    What our
+    <br />
+    <span className="block text-primary">
+      clients say.
+    </span>
+  </h2>
 
-              <p className="mt-6 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
-                Feedback on our communication, delivery and support, from the
-                people we have built software with.
-              </p>
+  <p className="mt-6 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
+    Feedback on our communication, delivery and support, from the
+    people we have built software with.
+  </p>
 
-              <div className="mt-9 flex items-center gap-5">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={previous}
-                    aria-label="Previous testimonial"
-                    disabled={total <= 1}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-all duration-200 hover:border-[#2B59FF] hover:bg-[#2B59FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B59FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <FaArrowLeft size={13} aria-hidden="true" />
-                  </button>
+  <div className="mt-9 flex items-center gap-5">
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={previous}
+        aria-label="Previous testimonial"
+        disabled={total <= 1}
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors duration-200 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <FaArrowLeft size={13} aria-hidden="true" />
+      </button>
 
-                  <button
-                    type="button"
-                    onClick={next}
-                    aria-label="Next testimonial"
-                    disabled={total <= 1}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B132B] text-white transition-all duration-200 hover:bg-[#2B59FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B59FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <FaArrowRight size={13} aria-hidden="true" />
-                  </button>
-                </div>
+      <button
+        type="button"
+        onClick={next}
+        aria-label="Next testimonial"
+        disabled={total <= 1}
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors duration-200 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <FaArrowRight size={13} aria-hidden="true" />
+      </button>
+    </div>
 
-                <div className="flex items-baseline gap-1 font-mono text-sm">
-                  <span className="font-bold text-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-muted">/</span>
-                  <span className="text-muted">{String(total).padStart(2, "0")}</span>
-                </div>
-              </div>
-            </motion.div>
+    <div
+      className="flex items-baseline gap-1 font-mono text-sm tabular-nums"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <span className="font-semibold text-foreground">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <span className="text-muted">/</span>
+      <span className="text-muted">
+        {String(total).padStart(2, "0")}
+      </span>
+    </div>
+  </div>
+</motion.div>
+
 
             {/* Right testimonial panel */}
             <motion.div

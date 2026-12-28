@@ -203,7 +203,7 @@
 
   .section-pad {
     padding-inline: 1rem;
-    padding-block: 4.5rem;
+    padding-block: 2rem;
   }
 
   @media (min-width: 640px) {

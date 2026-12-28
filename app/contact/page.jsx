@@ -62,15 +62,29 @@ export default function ContactPage() {
         <section aria-labelledby="contact-page-title" className="section-pad">
           <div className="mx-auto grid max-w-site gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <span className="pill mb-6">Contact us</span>
-              <motion.h1
-                id="contact-page-title"
-                className="text-display text-foreground"
-                initial={{ y: 24 }}
-                animate={{ y: 0 }}
-              >
-                Let’s discuss <span className="block text-primary">your project.</span>
-              </motion.h1>
+              <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span
+    aria-hidden="true"
+    className="h-px w-5 bg-primary/70"
+  />
+  Contact us
+</p>
+
+<motion.h1
+  id="contact-page-title"
+  className="text-display text-foreground tracking-[-0.035em]"
+  initial={{ y: 24 }}
+  animate={{ y: 0 }}
+  transition={{
+    duration: 0.7,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+>
+  Let’s discuss
+  <span className="block text-primary">
+    your project.
+  </span>
+</motion.h1>
               <p className="mt-6 max-w-prose-tight text-lead text-muted">
                 Tell us about your mobile app, web application, Shopify store or
                 marketing goals. We’ll confirm your needs, budget and timeline

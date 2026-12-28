@@ -109,15 +109,35 @@ export default function PortfolioPage() {
         <section aria-labelledby="portfolio-title" className="section-pad">
           <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-8">
-              <span className="pill mb-6">Portfolio</span>
-              <h1 id="portfolio-title" className="text-display text-foreground">
-                  Our work in app, web and Shopify development
-              </h1>
-              <p className="mt-6 max-w-prose-tight text-lead text-muted">
-               Explore our mobile apps, web applications, Shopify stores and
-                UI/UX designs, each built around real users and business goals.
-              </p>
-            </div>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Portfolio
+  </p>
+
+  <motion.h1
+    id="portfolio-title"
+    className="text-display text-foreground tracking-[-0.035em]"
+    initial={{ y: 24 }}
+    animate={{ y: 0 }}
+    transition={{
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    }}
+  >
+    Our work in app, web and
+    <span className="block text-primary">
+      Shopify development.
+    </span>
+  </motion.h1>
+
+  <p className="mt-6 max-w-prose-tight text-lead text-muted">
+    Explore our mobile apps, web applications, Shopify stores and
+    UI/UX designs, each built around real users and business goals.
+  </p>
+</div>
 
             <dl className="grid grid-cols-2 gap-6 border-t border-border pt-6 lg:col-span-4">
               {FIGURES.map(({ label, value }) => (
