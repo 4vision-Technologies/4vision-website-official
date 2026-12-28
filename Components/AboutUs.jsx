@@ -18,13 +18,13 @@ const PRINCIPLES = [
     number: "01",
     icon: HiOutlineEye,
     title: "Clarity before code",
-    text: "Every project starts with clear scope, defined milestones, and shared expectations.",
+    text: "Every project starts with a clear scope, defined milestones and shared expectations.",
   },
   {
     number: "02",
     icon: HiOutlineChip,
     title: "Engineering with purpose",
-    text: "We build mobile applications, web platforms, and backend systems with a focus on quality.",
+    text: "We build mobile apps, web applications and Shopify stores with a focus on quality.",
   },
   {
     number: "03",
@@ -35,8 +35,8 @@ const PRINCIPLES = [
 ];
 
 const PROMISES = [
-  "Mobile applications built for launch",
-  "Web platforms designed for growth",
+  "Mobile apps prepared for app store launch",
+  "Web applications designed to grow with you",
   "Transparent communication throughout",
 ];
 
@@ -56,7 +56,6 @@ export default function AboutUs() {
       className="section-pad overflow-hidden bg-background"
     >
       <div className="mx-auto max-w-site">
-
         {/* Introduction */}
         <motion.div
           variants={stagger}
@@ -65,47 +64,45 @@ export default function AboutUs() {
           viewport={viewportOnce}
           className="grid gap-8 lg:grid-cols-12 lg:gap-16"
         >
-          <motion.div variants={fadeUp} className="lg:col-span-5">
-            <p className="label-tech mb-5 flex items-center gap-3">
-              <span
-                className="h-px w-8 bg-primary"
-                aria-hidden="true"
-              />
-              Who We Are
-            </p>
+         
+<motion.div variants={fadeUp} className="lg:col-span-5">
+  <p className="mb-6 flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      className="h-px w-5 bg-primary/70"
+      aria-hidden="true"
+    />
+    Who We Are
+  </p>
 
-            <h2
-              id="about-heading"
-              className="text-title text-foreground text-balance"
-            >
-              About 4Vision Technologies
-            </h2>
-          </motion.div>
+  <h2
+    id="about-heading"
+    className="text-title text-foreground text-balance leading-[1.12] tracking-[-0.035em]"
+  >
+    A software house
+    <span className="block text-primary">
+      in Bahawalpur
+    </span>
+  </h2>
+</motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            className="lg:col-span-7 lg:pt-10"
-          >
+
+          <motion.div variants={fadeUp} className="lg:col-span-7 lg:pt-10">
             <p className="text-lead font-medium leading-relaxed text-foreground text-balance">
-              We build digital products that bring ideas to life.
-              From mobile applications to web platforms and backend
-              systems, we turn complex requirements into reliable
-              software.
+              4Vision Technologies builds digital products that bring ideas to
+              life, from mobile apps and web applications to Shopify stores and
+              AI-powered solutions.
             </p>
 
             <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-              Combining thoughtful product decisions with disciplined
-              engineering, we help businesses create digital
-              experiences that are practical, scalable, and built
-              around real-world needs.
+              We combine UI/UX design, engineering, SEO and digital marketing to
+              help businesses launch practical products and grow them online.
             </p>
 
             <Link
               href="/about"
               className="group mt-7 inline-flex items-center gap-3 text-sm font-semibold text-primary transition-colors hover:text-growth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
-              Discover our story
-
+              More about our company
               <FaArrowRight
                 aria-hidden="true"
                 size={12}
@@ -123,18 +120,11 @@ export default function AboutUs() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: i * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              transition={{ duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="group relative border-b border-border py-8 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs tracking-wider text-muted">
-                  {number}
-                </span>
-
+                <span className="font-mono text-xs tracking-wider text-muted">{number}</span>
                 <Icon
                   aria-hidden="true"
                   size={23}
@@ -142,13 +132,8 @@ export default function AboutUs() {
                 />
               </div>
 
-              <h3 className="mt-7 text-heading font-semibold text-foreground">
-                {title}
-              </h3>
-
-              <p className="mt-3 max-w-sm text-sm leading-7 text-muted">
-                {text}
-              </p>
+              <h3 className="mt-7 text-heading font-semibold text-foreground">{title}</h3>
+              <p className="mt-3 max-w-sm text-sm leading-7 text-muted">{text}</p>
 
               <span
                 aria-hidden="true"
@@ -167,12 +152,9 @@ export default function AboutUs() {
           className="mt-12 overflow-hidden rounded-panel border border-border bg-surface"
         >
           <div className="grid gap-12 p-6 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-12">
-
             {/* Leadership */}
             <div className="lg:col-span-7">
-              <p className="label-tech mb-5">
-                The people behind the work
-              </p>
+              <p className="label-tech mb-5">The people behind the work</p>
 
               <h3 className="max-w-xl text-title text-foreground text-balance">
                 Building digital products with people who care about the outcome.
@@ -184,7 +166,7 @@ export default function AboutUs() {
                     <Image
                       key={person.name}
                       src={person.image}
-                      alt={`${person.name}, ${person.role}`}
+                      alt={`${person.name}, ${person.role} of 4Vision Technologies`}
                       width={56}
                       height={56}
                       className="h-14 w-14 rounded-full border-2 border-surface object-cover"
@@ -194,12 +176,11 @@ export default function AboutUs() {
 
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    Led by an experienced leadership team
+                    Led by our CEO, COO and CTO
                   </p>
-
                   <p className="mt-1 text-sm leading-relaxed text-muted">
-                    Product direction, operations, and engineering
-                    working together to deliver meaningful results.
+                    Product direction, operations and engineering working
+                    together on every delivery.
                   </p>
                 </div>
               </div>
@@ -207,9 +188,7 @@ export default function AboutUs() {
 
             {/* Delivery Commitments */}
             <div className="flex flex-col justify-center lg:col-span-5">
-              <p className="label-tech mb-3">
-                What you can expect
-              </p>
+              <p className="label-tech mb-3">What you can expect</p>
 
               <ul className="divide-y divide-border border-y border-border">
                 {PROMISES.map((item, i) => (
@@ -218,18 +197,10 @@ export default function AboutUs() {
                     initial={{ opacity: 0, x: -12 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.15 + i * 0.1,
-                    }}
+                    transition={{ duration: 0.4, delay: 0.15 + i * 0.1 }}
                     className="flex items-center gap-4 py-5 text-sm font-medium text-foreground"
                   >
-                    <FaCheck
-                      aria-hidden="true"
-                      size={12}
-                      className="shrink-0 text-growth"
-                    />
-
+                    <FaCheck aria-hidden="true" size={12} className="shrink-0 text-growth" />
                     {item}
                   </motion.li>
                 ))}
@@ -247,10 +218,7 @@ export default function AboutUs() {
                 <dd className="font-mono text-3xl font-medium tracking-tight text-foreground sm:text-5xl">
                   {value}
                 </dd>
-
-                <dt className="text-sm text-muted">
-                  {label}
-                </dt>
+                <dt className="text-sm text-muted">{label}</dt>
               </div>
             ))}
           </dl>

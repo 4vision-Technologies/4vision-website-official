@@ -91,7 +91,7 @@
   --radius-panel: 0.625rem;
 
   /* max-w-site, max-w-prose-tight */
-  --container-site: 75rem;
+  --container-site: 95rem;
   --container-prose-tight: 40rem;
 
   /* ease-brand: same curve as easeOut in the motion file */
@@ -203,7 +203,7 @@
 
   .section-pad {
     padding-inline: 1rem;
-    padding-block: 4.5rem;
+    padding-block: 2rem;
   }
 
   @media (min-width: 640px) {

@@ -1,33 +1,34 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaGlobe, FaLinkedinIn } from "react-icons/fa";
 
 import MemberPhoto from "@/Components/MemberPhoto";
-import { PROCESS_STEPS, STATS, TEAM } from "@/lib/data";
+import { PROCESS_STEPS, STATS, TEAM, TEAM_PLACEHOLDERS } from "@/lib/data";
 import { fadeUp, stagger, viewportOnce } from "@/lib/motion";
 
 const LEADERS = [
   {
     name: "Muhammad Ayaz Aslam",
     role: "Chief Executive Officer",
-    text: "Company vision, product direction, and leadership, aligning engineering and business around clear delivery.",
+    text: "Company vision, product direction and leadership, aligning engineering and business around clear delivery.",
     image: "/images/ceo.jpeg",
     imageClass: "origin-top scale-[1.45] object-[center_12%]",
   },
   {
     name: "Mahtab Randhawa",
     role: "Chief Operating Officer",
-    text: "Operations, client success, proposals, project coordination, and day-to-day commercial execution.",
+    text: "Operations, client success, proposals, project coordination and day-to-day commercial execution.",
     image: "/images/mahtab.jpeg",
     imageClass: "object-top",
   },
   {
     name: "Hanan Ali",
     role: "Chief Technology Officer",
-    text: "Engineering leadership, architecture, mobile and web delivery, and technical quality across products.",
+    text: "Engineering leadership, architecture, mobile and web delivery and technical quality across products.",
     image: "/images/hanan.jpeg",
     imageClass: "object-top",
   },
@@ -36,11 +37,11 @@ const LEADERS = [
 const PRINCIPLES = [
   {
     title: "Clarity before code",
-    text: "Every project starts with clear scope, defined milestones, and shared expectations.",
+    text: "Every project starts with a clear scope, defined milestones and shared expectations.",
   },
   {
     title: "Engineering with purpose",
-    text: "We build mobile applications, web platforms, and backend systems with a focus on quality.",
+    text: "We build mobile apps, web applications and Shopify stores with a focus on quality.",
   },
   {
     title: "Built for a wider world",
@@ -51,11 +52,20 @@ const PRINCIPLES = [
 const FACTS = [
   { label: "Projects delivered", value: `${STATS.projects}+` },
   { label: "Markets served", value: `${STATS.markets}+` },
-  { label: "Based in", value: "Gohar Town, Bahawalpur" },
+  { label: "Based in", value: "Satellite Town, Bahawalpur" },
 ];
 
 // The first three entries of TEAM are the leaders shown above.
-const CORE_TEAM = TEAM.slice(3);
+const CORE_TEAM = [...TEAM.slice(3), ...TEAM_PLACEHOLDERS];
+
+const PER_ROW = 5;
+const TEAM_ROWS = Array.from(
+  { length: Math.ceil(CORE_TEAM.length / PER_ROW) },
+  (_, r) => CORE_TEAM.slice(r * PER_ROW, (r + 1) * PER_ROW)
+);
+
+const LINK_CLASS =
+  "pointer-events-auto inline-flex items-center gap-2 rounded-control border border-current px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current";
 
 const reveal = {
   initial: "hidden",
@@ -65,6 +75,142 @@ const reveal = {
 
 const inner = "mx-auto max-w-site";
 
+function TeamCard({ member, number, isActive, onSelect }) {
+  const title = member.isPlaceholder ? member.role : member.name;
+  const subtitle = member.isPlaceholder ? "Profile coming soon" : member.role;
+  const panelId = `team-panel-${number}`;
+
+  return (
+    <article
+      onPointerEnter={(e) => e.pointerType === "mouse" && onSelect()}
+      style={{ flexGrow: isActive ? 3 : 0.85 }}
+      className={`relative flex min-w-0 flex-col overflow-hidden rounded-panel border p-5 transition-[background-color,border-color,flex-grow] duration-500 ease-brand motion-reduce:transition-none md:basis-0 ${
+        isActive
+          ? "border-primary bg-primary text-on-primary"
+          : "border-border bg-surface text-foreground hover:border-primary/50"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onSelect}
+        onFocus={onSelect}
+        aria-expanded={isActive}
+        aria-controls={panelId}
+        aria-label={`View details for ${title}`}
+        className="absolute inset-0 cursor-pointer rounded-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+      />
+
+      <div className="pointer-events-none relative flex items-start justify-between gap-3">
+        {member.isPlaceholder ? (
+          <div
+            aria-hidden="true"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-panel border border-current font-mono"
+          >
+            {member.initials}
+          </div>
+        ) : (
+          <MemberPhoto
+            src={member.image}
+            alt={`${member.name}, ${member.role}`}
+            initials={member.initials}
+            className="h-16 w-16"
+          />
+        )}
+        <span aria-hidden="true" className="font-mono text-xs">
+          {String(number).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div
+        className={`pointer-events-none relative mt-5 md:mt-auto ${
+          isActive ? "" : "md:self-start md:rotate-180 md:[writing-mode:vertical-rl]"
+        }`}
+      >
+        <h3
+          className={`font-display font-semibold ${
+            isActive ? "text-2xl" : "text-base md:whitespace-nowrap"
+          }`}
+        >
+          {title}
+        </h3>
+        {isActive && <p className="mt-1 text-sm font-medium opacity-80">{subtitle}</p>}
+      </div>
+
+      <div
+        id={panelId}
+        className={`pointer-events-none relative grid transition-[grid-template-rows,opacity] duration-500 ${
+          isActive
+            ? "visible grid-rows-[1fr] opacity-100"
+            : "invisible grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="max-w-md pt-4 text-sm leading-7">{member.focus}</p>
+
+          {(member.linkedin || member.portfolio) && (
+            <div className="mt-4 flex flex-wrap gap-3 p-1">
+              {member.linkedin && (
+                <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                  <FaLinkedinIn aria-hidden="true" /> LinkedIn
+                </a>
+              )}
+              {member.portfolio && (
+                <a href={member.portfolio} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                  <FaGlobe aria-hidden="true" /> Portfolio
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CoreTeam() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section aria-labelledby="team-title" className="section-pad">
+      <div className={inner}>
+       
+<p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+  Our People
+</p>
+
+<h2 id="team-title" className="text-title text-foreground tracking-[-0.035em]">
+  Core <span className="text-primary">team</span>
+</h2>
+
+<p className="mt-4 max-w-prose-tight text-sm leading-7 text-muted sm:text-base sm:leading-8">
+  The people behind our design, development and growth work.
+</p>
+
+
+        <div className="mt-10 flex flex-col gap-3">
+          {TEAM_ROWS.map((row, r) => (
+            <div key={r} className="flex flex-col gap-3 md:h-100 md:flex-row">
+              {row.map((member, i) => {
+                const index = r * PER_ROW + i;
+                return (
+                  <TeamCard
+                    key={member.isPlaceholder ? member.role : member.name}
+                    member={member}
+                    number={index + 1}
+                    isActive={active === index}
+                    onSelect={() => setActive(index)}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function AboutPage() {
   return (
     <MotionConfig reducedMotion="user">
@@ -72,27 +218,32 @@ export default function AboutPage() {
         {/* Introduction */}
         <section aria-labelledby="about-title" className="section-pad">
           <div className={inner}>
-            <p className="label-tech mb-6 flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-primary" />
-              About 4Vision Technologies
-            </p>
+            
+<p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+  <span aria-hidden="true" className="h-px w-5 bg-primary/70" />
+  About 4Vision Technologies
+</p>
 
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-              <motion.h1
-                id="about-title"
-                className="text-display text-foreground lg:col-span-7"
-                initial={{ y: 24 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
-                Building digital products. Empowering businesses.
-              </motion.h1>
+<div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+  <motion.h1
+    id="about-title"
+    className="text-display text-foreground lg:col-span-7"
+    initial={{ y: 24 }}
+    animate={{ y: 0 }}
+    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+  >
+    A software house
+    <br />
+    <span className="text-primary">building for the world.</span>
+  </motion.h1>
 
-              <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
-                We are a Bahawalpur-based software company building reliable
-                apps and platforms for local and international clients.
-              </p>
-            </div>
+  <p className="max-w-prose-tight text-lead text-muted lg:col-span-5 lg:pb-2">
+    From Bahawalpur, we design and develop mobile apps, web
+    applications and online stores for local and international
+    clients.
+  </p>
+</div>
+
 
             <dl className="mt-14 grid border-y border-border sm:grid-cols-[1fr_1fr_2fr]">
               {FACTS.map(({ label, value }) => (
@@ -148,7 +299,7 @@ export default function AboutPage() {
                   <div className="relative aspect-[4/5] overflow-hidden rounded-panel bg-surface">
                     <Image
                       src={person.image}
-                      alt={person.name}
+                      alt={`${person.name}, ${person.role} of 4Vision Technologies`}
                       fill
                       sizes="(min-width: 768px) 33vw, 384px"
                       className={`object-cover ${person.imageClass}`}
@@ -190,30 +341,7 @@ export default function AboutPage() {
         </section>
 
         {/* Core team */}
-        {CORE_TEAM.length > 0 && (
-          <section aria-labelledby="team-title" className="section-pad">
-            <div className={`${inner} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
-              <h2 id="team-title" className="text-title lg:col-span-4">Core team</h2>
-              <ul className="border-t border-border lg:col-span-8">
-                {CORE_TEAM.map((m) => (
-                  <li
-                    key={m.name}
-                    className="flex flex-col gap-5 border-b border-border py-6 sm:flex-row sm:items-center"
-                  >
-                    <div className="shrink-0">
-                      <MemberPhoto src={m.image} alt={m.name} initials={m.initials} className="h-20 w-20" />
-                    </div>
-                    <div className="sm:w-52 sm:shrink-0">
-                      <h3 className="font-semibold text-foreground">{m.name}</h3>
-                      <p className="mt-1 text-sm text-primary">{m.role}</p>
-                    </div>
-                    <p className="text-sm leading-7 text-muted">{m.focus}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+        <CoreTeam />
 
         {/* Call to action */}
         <section aria-labelledby="cta-title" className="section-pad pt-0">
@@ -230,7 +358,7 @@ export default function AboutPage() {
                 href="/Contact"
                 className="btn-primary group inline-flex items-center justify-center gap-3 rounded-control px-6 py-3.5 text-sm font-semibold"
               >
-                Start a conversation
+                Discuss your project
                 <FaArrowRight aria-hidden="true" size={12} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <Link

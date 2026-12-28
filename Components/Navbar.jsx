@@ -135,7 +135,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href="/Contact"
+            href="/contact"
             className="btn-primary hidden rounded-control px-5 py-2.5 text-sm font-medium lg:block"
           >
             Contact Us
@@ -175,7 +175,7 @@ export default function Navbar() {
             ))}
           </ul>
           <Link
-            href="/Contact"
+            href="/contact"
             onClick={() => setOpenPath(null)}
             className="btn-primary mt-auto block shrink-0 rounded-control px-5 py-3.5 text-center font-medium"
           >

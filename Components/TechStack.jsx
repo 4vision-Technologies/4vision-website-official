@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo } from "react";
@@ -23,13 +22,10 @@ import {
   SiTailwindcss,
   SiGraphql,
   SiRedis,
+  SiShopify,
 } from "react-icons/si";
 
 import { STATS, TECH_ROW_1, TECH_ROW_2 } from "@/lib/data";
-
-/* ---------------------------------------------
-   Technology icon registry
---------------------------------------------- */
 
 const ICONS = {
   SiFlutter,
@@ -48,12 +44,10 @@ const ICONS = {
   SiTailwindcss,
   SiGraphql,
   SiRedis,
+  SiShopify,
 };
 
-/* ---------------------------------------------
-   Technology card
---------------------------------------------- */
-
+/* Technology card */
 function TechCard({ tech, duplicate = false }) {
   const Icon = ICONS[tech.icon];
 
@@ -66,9 +60,9 @@ function TechCard({ tech, duplicate = false }) {
         {Icon ? (
           <Icon
             size={26}
-            color={tech.color}
+            color={tech.color === "#000000" ? "currentColor" : tech.color}
             aria-hidden="true"
-            className="shrink-0 transition-transform duration-300 group-hover:scale-110 sm:text-[30px]"
+            className="shrink-0 text-foreground transition-transform duration-300 group-hover:scale-110 sm:text-[30px]"
           />
         ) : (
           <span
@@ -86,17 +80,14 @@ function TechCard({ tech, duplicate = false }) {
   );
 }
 
-/* ---------------------------------------------
-   Technology carousel row
---------------------------------------------- */
-
+/* Technology carousel row */
 function TechRow({ technologies, direction = "forward", reducedMotion }) {
   const plugins = useMemo(
     () => [
       AutoScroll({
         playOnInit: !reducedMotion,
         speed: direction === "forward" ? 0.65 : 0.6,
-        direction: direction === "forward" ? "forward" : "backward",
+        direction,
         stopOnInteraction: true,
         stopOnMouseEnter: true,
         stopOnFocusIn: true,
@@ -106,28 +97,19 @@ function TechRow({ technologies, direction = "forward", reducedMotion }) {
   );
 
   const [emblaRef] = useEmblaCarousel(
-    {
-      loop: true,
-      dragFree: true,
-      align: "start",
-      containScroll: false,
-    },
+    { loop: true, dragFree: true, align: "start", containScroll: false },
     plugins
   );
 
-  const duplicatedTechnologies = [
-    ...technologies,
-    ...technologies,
-  ];
-
   return (
     <div
+      role="group"
       className="relative overflow-hidden"
       ref={emblaRef}
-      aria-label={`${direction === "forward" ? "First" : "Second"} technology collection`}
+      aria-label={`Technologies we use, row ${direction === "forward" ? "one" : "two"}`}
     >
       <div className="flex touch-pan-y">
-        {duplicatedTechnologies.map((tech, index) => (
+        {[...technologies, ...technologies].map((tech, index) => (
           <TechCard
             key={`${tech.name}-${index}`}
             tech={tech}
@@ -139,10 +121,7 @@ function TechRow({ technologies, direction = "forward", reducedMotion }) {
   );
 }
 
-/* ---------------------------------------------
-   Statistics
---------------------------------------------- */
-
+/* Statistics */
 function TechStat({ value, label }) {
   return (
     <div className="min-w-0">
@@ -150,17 +129,10 @@ function TechStat({ value, label }) {
         {value}
         <span className="ml-0.5 text-[#2B59FF]">+</span>
       </p>
-
-      <p className="mt-2 text-xs font-medium text-muted sm:text-sm">
-        {label}
-      </p>
+      <p className="mt-2 text-xs font-medium text-muted sm:text-sm">{label}</p>
     </div>
   );
 }
-
-/* ---------------------------------------------
-   Main technology section
---------------------------------------------- */
 
 export default function TechStack() {
   const reducedMotion = useReducedMotion();
@@ -172,106 +144,76 @@ export default function TechStack() {
         aria-labelledby="technology-heading"
         className="ambient relative overflow-hidden bg-background py-20 sm:py-24 lg:py-32"
       >
-        {/* Background atmosphere */}
-
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#2B59FF]/[0.045] blur-[110px]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-
+        <div className="relative z-10 mx-auto w-full max-w-[var(--container-site)] px-4 sm:px-6">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Section introduction */}
+           
+<motion.div
+  className="lg:col-span-5"
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.25 }}
+  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+>
+  <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary">
+    <span
+      aria-hidden="true"
+      className="h-px w-5 bg-primary/70"
+    />
+    Technology Stack
+  </p>
 
-            {/* ---------------------------------
-                Left: Section introduction
-            --------------------------------- */}
+  <h2
+    id="technology-heading"
+    className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-[3.5rem]"
+  >
+    Technologies
+    <br />
+    <span className="block text-primary">
+      we build with.
+    </span>
+  </h2>
 
-            <motion.div
-              className="lg:col-span-5"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <span className="pill mb-6 inline-flex">
-                Engineering capabilities
-              </span>
+  <p className="mt-6 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
+    We work with Flutter, React, Next.js, Node.js and Shopify to
+    develop mobile applications, web platforms and digital commerce
+    experiences built for reliability and long-term growth.
+  </p>
 
-              <h2
-                id="technology-heading"
-                className="font-display max-w-xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
-              >
-                The right tools.
-                <br />
-                <span className="text-[#2B59FF]">
-                  Built for what&apos;s next.
-                </span>
-              </h2>
+  <div className="mt-9 grid max-w-sm grid-cols-2 gap-8 border-t border-border pt-7">
+    <TechStat value={STATS.technologies} label="Technologies" />
+    <TechStat value={STATS.experience} label="Years of experience" />
+  </div>
 
-              <p className="mt-6 max-w-lg text-sm leading-7 text-muted sm:text-base sm:leading-8">
-                We bring together proven technologies and modern
-                engineering practices to build reliable mobile
-                applications, scalable web platforms, and robust
-                backend systems.
-              </p>
+  <div className="mt-8 border-l-2 border-primary/50 pl-4">
+    <p className="max-w-md text-sm leading-6 text-muted">
+      Every technology is selected based on the product's requirements,
+      performance needs and long-term objectives.
+    </p>
+  </div>
+</motion.div>
 
-              {/* Statistics */}
 
-              <div className="mt-9 grid max-w-sm grid-cols-2 gap-8 border-t border-border pt-7">
-                <TechStat
-                  value={STATS.technologies}
-                  label="Technologies"
-                />
-
-                <TechStat
-                  value={STATS.experience}
-                  label="Years of experience"
-                />
-              </div>
-
-              {/* Supporting note */}
-
-              <div className="mt-8 flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[#2B59FF]"
-                />
-
-                <p className="text-xs font-medium tracking-wide text-muted sm:text-sm">
-                  Technology chosen around your product goals.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* ---------------------------------
-                Right: Technology showcase
-            --------------------------------- */}
-
+            {/* Right: Technology showcase */}
             <motion.div
               className="relative min-w-0 lg:col-span-7"
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Showcase header */}
-
               <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-foreground">
-                    Our technology ecosystem
+                    Our development tools
                   </p>
-
                   <p className="mt-1 text-xs text-muted">
-                    Tools we use to build and scale products
+                    For design, development, data and cloud
                   </p>
                 </div>
 
@@ -280,52 +222,29 @@ export default function TechStack() {
                 </span>
               </div>
 
-              {/* Technology rows */}
-
               <div className="relative space-y-4">
-
-                {/* First row */}
-
-                <TechRow
-                  technologies={TECH_ROW_1}
-                  direction="forward"
-                  reducedMotion={reducedMotion}
-                />
-
-                {/* Second row */}
-
-                <TechRow
-                  technologies={TECH_ROW_2}
-                  direction="backward"
-                  reducedMotion={reducedMotion}
-                />
-
-                {/* Edge gradients */}
+                <TechRow technologies={TECH_ROW_1} direction="forward" reducedMotion={reducedMotion} />
+                <TechRow technologies={TECH_ROW_2} direction="backward" reducedMotion={reducedMotion} />
 
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent sm:w-12"
                 />
-
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent sm:w-12"
                 />
               </div>
 
-              {/* Bottom information */}
-
               <div className="mt-7 flex items-center justify-between gap-4 border-t border-border pt-5">
                 <p className="text-xs leading-relaxed text-muted">
                   Modern tools. Thoughtful engineering.
                 </p>
-
                 <span className="shrink-0 font-mono text-[10px] font-medium tracking-wider text-muted">
                   BUILT TO SCALE
                 </span>
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>

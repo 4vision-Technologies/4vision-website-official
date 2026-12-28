@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiGlobe, FiServer, FiSmartphone } from "react-icons/fi";
+import { FiArrowUpRight, FiGlobe, FiSmartphone, FiTrendingUp } from "react-icons/fi";
 
 import AboutUs from "@/Components/AboutUs";
 import FeatureTouch from "@/Components/FeatureTouch";
@@ -17,6 +17,8 @@ import FinalCTA from "@/Components/FinalCTA";
 
 import { SERVICES_MARQUEE } from "@/lib/data";
 import { useIsDark } from "@/lib/useIsDark";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 /* =========================================
    ORIGINAL VANTA NETWORK ANIMATION
@@ -188,7 +190,7 @@ function FallingLines() {
    TYPEWRITER (original)
 ========================================= */
 
-const WORDS = ["Digital Products", "Flutter Apps", "Web Platforms", "Reliable APIs"];
+const WORDS = ["Mobile Apps", "Web Apps", "Shopify Stores", "AI Solutions", "Digital Products"];
 
 function Typewriter() {
   const [index, setIndex] = useState(0);
@@ -196,19 +198,12 @@ function Typewriter() {
   const [deleting, setDeleting] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const reducedMotion = useReducedMotion();
-
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
-
-    if (reducedMotion) {
-      setText(WORDS[0]);
-      return;
-    }
 
     const word = WORDS[index];
     let timer;
@@ -225,17 +220,18 @@ function Typewriter() {
       timer = setTimeout(() => {
         setText(word.slice(0, text.length - 1));
       }, 38);
-    } else {
+    } else if (deleting && text.length === 0) {
       setDeleting(false);
-      setIndex((i) => (i + 1) % WORDS.length);
+      setIndex((current) => (current + 1) % WORDS.length);
     }
 
     return () => clearTimeout(timer);
-  }, [text, deleting, index, reducedMotion, mounted]);
+  }, [text, deleting, index, mounted]);
 
   return (
     <span className="brand-text-gradient">
       {text}
+
       <motion.span
         aria-hidden="true"
         className="ml-1 inline-block h-[0.85em] w-[4px] rounded-sm align-middle"
@@ -243,11 +239,11 @@ function Typewriter() {
           background: "linear-gradient(180deg,#00C6FF,#2B59FF)",
         }}
         animate={{
-          opacity: mounted && !reducedMotion ? [1, 0] : 1,
+          opacity: mounted ? [1, 0] : 1,
         }}
         transition={{
           duration: 0.55,
-          repeat: mounted && !reducedMotion ? Infinity : 0,
+          repeat: mounted ? Infinity : 0,
           repeatType: "reverse",
         }}
       />
@@ -295,9 +291,9 @@ function MarqueeStrip() {
 ========================================= */
 
 const EXPERTISE = [
-  { name: "Web Engineering", Icon: FiGlobe },
-  { name: "Mobile Development", Icon: FiSmartphone },
-  { name: "Backend Systems", Icon: FiServer },
+  { name: "Web App Development", Icon: FiGlobe },
+  { name: "Mobile App Development", Icon: FiSmartphone },
+  { name: "AI, SEO & Marketing", Icon: FiTrendingUp },
 ];
 
 /* Same values as your motion variants file. Reduced motion is handled by MotionConfig. */
@@ -338,6 +334,8 @@ export default function Home() {
 
   return (
     <>
+      {SITE_URL && <link rel="canonical" href={SITE_URL} />}
+
       <section
         id="home"
         className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-background lg:min-h-[calc(100svh-4.5rem)]"
@@ -354,13 +352,18 @@ export default function Home() {
           animate="show"
           className="relative z-10 mx-auto flex w-full max-w-site flex-1 flex-col justify-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
         >
-          <motion.p variants={fadeUp} className="label-tech mb-6 flex items-center gap-3">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inset-0 animate-ping rounded-full bg-growth opacity-50" />
-              <span className="relative h-2 w-2 rounded-full bg-growth" />
-            </span>
-            4Vision Technologies
-          </motion.p>
+          
+<motion.p
+  variants={fadeUp}
+  className="mb-6 inline-flex items-center gap-3 text-sm font-semibold tracking-[0.12em] text-primary"
+>
+  <span
+    aria-hidden="true"
+    className="h-px w-5 bg-primary/70"
+  />
+  4Vision Technologies
+</motion.p>
+
 
           <motion.h1
             variants={fadeUp}
@@ -371,24 +374,24 @@ export default function Home() {
               <span aria-hidden="true">
                 <Typewriter />
               </span>
-              <span className="sr-only">{WORDS[0]}</span>
+              <span className="sr-only">Mobile Apps, Web Apps and Shopify Stores </span>
             </span>
             <span className="block max-w-[15ch]">That Move Business Forward.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-8 max-w-prose-tight text-lead text-muted">
-            We partner with ambitious businesses to design and engineer modern web
-            platforms, mobile applications, and reliable backend systems built for
-            real-world growth.
+            We design and develop mobile apps, web applications and Shopify
+            stores, and help your business grow with AI, SEO and digital
+            marketing.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <motion.div {...lift} className="flex">
               <Link
-                href="/Contact"
+                href="/contact"
                 className="btn-primary group inline-flex w-full min-h-13 items-center justify-center gap-3 rounded-control px-7 font-medium"
               >
-                Start a Project
+                Start Your Project
                 <FiArrowUpRight
                   aria-hidden="true"
                   className="transition-transform duration-300 ease-brand group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -400,7 +403,7 @@ export default function Home() {
                 href="/portfolio"
                 className="btn-ghost inline-flex w-full min-h-13 items-center justify-center rounded-control bg-background px-7 font-medium"
               >
-                Explore Our Work
+                View Our Work
               </Link>
             </motion.div>
           </motion.div>
