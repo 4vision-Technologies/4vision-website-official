@@ -8,7 +8,7 @@ import { BRAND, NAV_LINKS } from "@/lib/data";
 
 const CURRENT_YEAR = 2026;
 
-const FOOTER_LINKS = [...NAV_LINKS, { name: "Contact Us", href: "/Contact" }];
+const FOOTER_LINKS = [...NAV_LINKS, { name: "Contact Us", href: "/contact" }];
 
 const SOCIALS = [
   { name: "Instagram", href: BRAND.instagram, Icon: FiInstagram },
@@ -156,11 +156,11 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mr-20">
-            <Link href="/Contact" className={linkClass}>
+            <Link href="/contact" className={linkClass}>
               Privacy Policy
             </Link>
 
-            <Link href="/Contact" className={linkClass}>
+            <Link href="/contact" className={linkClass}>
               Terms & Conditions
             </Link>
 
