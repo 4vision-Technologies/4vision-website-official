@@ -58,7 +58,7 @@ const FACTS = [
 // The first three entries of TEAM are the leaders shown above.
 const CORE_TEAM = [...TEAM.slice(3), ...TEAM_PLACEHOLDERS];
 
-const PER_ROW = 5;
+const PER_ROW = 4;
 const TEAM_ROWS = Array.from(
   { length: Math.ceil(CORE_TEAM.length / PER_ROW) },
   (_, r) => CORE_TEAM.slice(r * PER_ROW, (r + 1) * PER_ROW)
