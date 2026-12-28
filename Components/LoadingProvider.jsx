@@ -29,7 +29,7 @@ export default function LoadingProvider({ children }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: 0.45,
+              duration: 0.50,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
