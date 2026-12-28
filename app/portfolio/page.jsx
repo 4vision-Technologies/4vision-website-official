@@ -189,7 +189,7 @@ export default function PortfolioPage() {
             <h2 id="portfolio-cta" className="max-w-xl text-title text-foreground">
               Have a project in mind?
             </h2>
-            <Link href="/Contact" className={`${button} btn-primary group`}>
+            <Link href="/contact" className={`${button} btn-primary group`}>
               Discuss your project
               <FaArrowRight aria-hidden="true" size={12} className="transition-transform group-hover:translate-x-1" />
             </Link>
