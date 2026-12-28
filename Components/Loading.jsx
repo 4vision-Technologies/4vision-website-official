@@ -48,7 +48,7 @@ export default function Loading() {
 
         {/* Center Logo */}
         <Image
-          src="/logo-icon.png"
+          src="/logo-icon.webp"
           alt="4Vision Technologies"
           width={88}
           height={88}
