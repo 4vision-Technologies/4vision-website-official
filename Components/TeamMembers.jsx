@@ -6,11 +6,11 @@ import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 
-import { TEAM, TEAM_PLACEHOLDERS } from "@/lib/data";
+import { TEAM } from "@/lib/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 import MemberPhoto from "@/Components/MemberPhoto";
 
-const MEMBERS = [...TEAM, ...TEAM_PLACEHOLDERS];
+const MEMBERS = [...TEAM];
 
 /* Team member card */
 function MemberCard({ member, duplicate = false, reducedMotion }) {
